@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Nexus Vault | AI Video, Prompts, Agents & Blueprints</title>
+  <style>
+    :root {
+      --bg-dark: #070a12;
+      --bg-panel: #0f172a;
+      --card-bg: rgba(15, 23, 42, 0.88);
+      --card-hover: rgba(30, 41, 59, 0.96);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --cyan: #22d3ee;
+      --purple: #a855f7;
+      --pink: #ec4899;
+      --emerald: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.10), transparent 42%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #070a12;
+      font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(34, 211, 238, 0.25);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      background: linear-gradient(90deg, var(--cyan), #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .hero {
+      padding: 52px 20px 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 850;
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, var(--cyan), #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 0 auto 26px;
+      max-width: 660px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #070a12;
+      background: linear-gradient(90deg, var(--cyan), #60a5fa, #c084fc);
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.25);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--cyan);
+      background: rgba(30, 41, 59, 0.9);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .ad-box {
+      background: rgba(11, 17, 32, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .ad-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 10px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+    }
+
+    .section-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .counter-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(34, 211, 238, 0.45);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.2), rgba(168, 85, 247, 0.2));
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.5);
+      background: var(--card-hover);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .card-num {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      margin: 0 0 18px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #ffffff;
+      background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .card-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      background: rgba(7, 10, 18, 0.85);
+    }
+
+    footer a {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Download Gate Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--text-main);
+      border-color: var(--text-muted);
+    }
+
+    .modal-status {
+      margin: 16px 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(7, 10, 18, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+
+  <!-- Popunder Script (Right before closing </head>) -->
+  <script data-cfasync="false" src="https://abscloud.org/1/f3ed21b24080b8ff213083cbb5138916"></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">AI</div>
+        <span class="brand-name">AI NEXUS VAULT</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#vault-packs">Vault Packs</a>
+        <a href="https://araplhn.org/4/1a377ceeb1f905e4861571c2658805d0" target="_blank" rel="noopener noreferrer">Smartlink Hub</a>
+        <a href="https://ainexusdirectory.github.io/ai-tools-directory/" target="_blank" rel="noopener noreferrer">AI Directory</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="pill">⚡ 2026 VIRAL TECH VAULT • FREE .TXT GUIDES &amp; BLUEPRINTS</div>
+      <h1>Master AI Video, Prompting &amp; Apps in <span class="grad-text">One Nexus Hub</span></h1>
+      <p>
+        Browse all 34 curated guides, prompt frameworks, workflow blueprints, and breakout creator insights. Click any pack to open the sponsor link and unlock your downloadable .txt guide.
+      </p>
+      <div class="hero-cta">
+        <a href="#vault-packs" class="btn-primary">Explore All 34 Packs</a>
+        <a href="https://araplhn.org/4/1a377ceeb1f905e4861571c2658805d0" target="_blank" rel="noopener noreferrer" class="btn-ghost">Open Featured Sponsor Link</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Banner 728x90 -->
+    <div class="ad-box" aria-label="Sponsored Banner">
+      <div class="ad-label">Sponsored Advertisement</div>
+      <script>
+        atOptions = {
+          'key' : 'c7df9555efada79dc1e283c831771076',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/c7df9555efada79dc1e283c831771076"></script>
+    </div>
+
+    <div class="section-header" id="vault-packs">
+      <div>
+        <h2>🔥 Creator Vault Packs &amp; Blueprints</h2>
+        <p class="section-sub">Click any pack button to open the sponsor link and unlock your .txt file.</p>
+      </div>
+      <div class="counter-badge" id="resourceCounter">34 Resources Ready</div>
+    </div>
+
+    <div class="controls-bar">
+      <div class="tabs" id="categoryTabs" role="tablist" aria-label="Resource categories"></div>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Search topics, tools, workflows, or keywords (e.g., Higgsfield, UGC, agents, Excel, SEO)..."
+        aria-label="Search vault packs"
+      />
+    </div>
+
+    <div class="grid" id="packsGrid"></div>
+
+    <!-- Native Banner -->
+    <div class="ad-box" aria-label="Sponsored Native Placement">
+      <div class="ad-label">Sponsored Recommendations</div>
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/c3b1ed43273c3cdeeb659ccc1f0c0499"></script>
+      <div id="container-c3b1ed43273c3cdeeb659ccc1f0c0499"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div>
+      <strong>AI Nexus Vault</strong> •
+      <a href="#vault-packs">Vault Packs</a> •
+      <a href="https://araplhn.org/4/1a377ceeb1f905e4861571c2658805d0" target="_blank" rel="noopener noreferrer">Smartlink</a> •
+      <a href="https://ainexusdirectory.github.io/ai-tools-directory/" target="_blank" rel="noopener noreferrer">AI Tools Directory</a>
+    </div>
+  </footer>
+
+  <!-- Download Gate Modal -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modalTitle">Preparing Download</h3>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <p id="modalDesc" style="margin: 0; color: var(--text-muted); font-size: 0.92rem;"></p>
+      <div class="modal-status" id="modalStatus">
+        Sponsor link opened in a new tab. Download unlocks in <strong id="countdownVal">5</strong> seconds...
+      </div>
+      <div class="modal-actions">
+        <a
+          id="modalSmartlinkAnchor"
+          href="https://araplhn.org/4/1a377ceeb1f905e4861571c2658805d0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-ghost"
+        >Open Sponsor Link in New Tab</a>
+        <button type="button" class="btn-primary" id="downloadReadyBtn" disabled>Unlocking in 5s...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Bar Script (Right above closing </body>) -->
+  <script data-cfasync="false" src="https://bauval.org/14/64518476fa04349df41f7406e534e559"></script>
+
+  <script>
+    (function () {
+      const SMARTLINK_URL = "https://araplhn.org/4/1a377ceeb1f905e4861571c2658805d0";
+      const GATE_SECONDS = 5;
+
+      const CATEGORIES = [
+        "All",
+        "AI Video Creation",
+        "Short-Form & Faceless",
+        "Apps & Building",
+        "AI Agents & Automation",
+        "Work, Marketing & Money",
+        "Breakout Patterns"
+      ];
+
+      const PACKS = [
+        { id: 1, num: "#01", category: "AI Video Creation", title: "Ultra-Realistic AI Video Workflow (Character Consistency & Cinematic Camera)", summary: "Character consistency, lighting continuity, and cinematic camera motion workflows for realistic AI video." },
+        { id: 2, num: "#02", category: "AI Video Creation", title: "Free / Unlimited AI Video Generators & No Watermark Workflows", summary: "Free and unlimited AI video generation workflows with practical tips for avoiding watermarks." },
+        { id: 3, num: "#03", category: "AI Video Creation", title: "Save Money on AI Subscriptions & Tools (1x Cost Strategy)", summary: "Practical approaches to cutting AI tool subscription costs and avoiding duplicate billing." },
+        { id: 4, num: "#04", category: "AI Video Creation", title: "Google Veo / Flow AI Video Workflow Guide", summary: "Scene planning, shot prompting, and generation tips for Google's AI video workflow." },
+        { id: 5, num: "#05", category: "AI Video Creation", title: "All-in-One AI Subscription Value Stack", summary: "Evaluating bundled all-in-one AI plans against standalone specialized tools." },
+        { id: 6, num: "#06", category: "AI Video Creation", title: "Master Higgsfield AI in 20 Minutes (Beginner Tutorial)", summary: "Fast-start camera presets, motion controls, and beginner setup with Higgsfield AI." },
+        { id: 7, num: "#07", category: "AI Video Creation", title: "Targeting English Markets with Viral AI Video Formats", summary: "Framing hooks, pacing, and cultural cues tailored for English-speaking audiences." },
+        { id: 8, num: "#08", category: "AI Video Creation", title: "Viral AI Video Tutorial Workflow & Pacing", summary: "Step-by-step AI video creation workflow structured for strong viewer retention." },
+        { id: 9, num: "#09", category: "AI Video Creation", title: "Satisfying DIY Object Videos with AI (Free Method)", summary: "Crafting tactile, satisfying object visuals and transformations using free AI methods." },
+        { id: 10, num: "#10", category: "AI Video Creation", title: "Nature Ambient Ideas for Free AI Video", summary: "Calming atmospheric scenes, soundscapes, and ambient background visuals using free tools." },
+        { id: 11, num: "#11", category: "AI Video Creation", title: "POV Cartoon Worlds for Free Using AI", summary: "First-person POV concepts, stylized cartoon world-building, and prompt structure." },
+        { id: 12, num: "#12", category: "AI Video Creation", title: "Dance AI Video Editing & Movement Workflows", summary: "Motion rhythm, beat sync, frame transitions, and editing workflows for dance videos." },
+        { id: 13, num: "#13", category: "AI Video Creation", title: "Dance Video Creation & Remixing Guide", summary: "Practical workflow for generating, timing, and polishing AI dance clips." },
+        { id: 14, num: "#14", category: "Short-Form & Faceless", title: "AI UGC Ads Without Seedance (100% Copyable Workflow)", summary: "Repeatable AI UGC ad scripts, hooks, and creative testing workflows." },
+        { id: 15, num: "#15", category: "Short-Form & Faceless", title: "Build an AI Avatar Channel from Scratch (Full Course Blueprint)", summary: "Step-by-step roadmap for launching, scripting, and growing an AI avatar channel." },
+        { id: 16, num: "#16", category: "Apps & Building", title: "Top 5 AI App Builders in 2026 (Rapid Prototyping)", summary: "Comparing fast AI app-building workflows from initial prompt to live prototype." },
+        { id: 17, num: "#17", category: "Apps & Building", title: "No One Teaches This App Building Blueprint (Hours Workflow)", summary: "Practical shipping habits to turn app ideas into working builds within hours." },
+        { id: 18, num: "#18", category: "AI Agents & Automation", title: "Grok Bot Tutorial: Full AI Automation Workflow", summary: "Setting up automated bot steps, triggers, and task handoffs for daily workflows." },
+        { id: 19, num: "#19", category: "AI Agents & Automation", title: "AI Agent Automating Job Hunt & Application Workflows", summary: "Structuring role research, application tracking, and outreach workflows with AI agents." },
+        { id: 20, num: "#20", category: "AI Agents & Automation", title: "AI Trading Bot Research & Claude Full Build Guide", summary: "Systematic workflow for drafting trading logic, backtesting rules, and managing risk limits." },
+        { id: 21, num: "#21", category: "Work, Marketing & Money", title: "Excel Copilot Dashboard Mode & Data Workflow", summary: "Turning raw spreadsheet tables into clean visual dashboards and executive summaries." },
+        { id: 22, num: "#22", category: "Work, Marketing & Money", title: "AI SEO for Beginners (Practical Ranking Tutorial)", summary: "Topic clustering, search intent matching, and on-page optimization basics." },
+        { id: 23, num: "#23", category: "Work, Marketing & Money", title: "Why Local Businesses Lose Leads When Their Website Doesn't Convert", summary: "Fixing landing page clarity, trust signals, and call-to-action flow to convert visitors." },
+        { id: 24, num: "#24", category: "Work, Marketing & Money", title: "Smarter AI Chatbot Setup & Lead Capture Playbook", summary: "Designing conversational chatbot flows that answer questions and capture leads." },
+        { id: 25, num: "#25", category: "Work, Marketing & Money", title: "Don't Write Prompts from Scratch — Extract Them from Images", summary: "Reverse-engineering lighting, composition, and visual style from reference images into prompts." },
+        { id: 26, num: "#26", category: "Work, Marketing & Money", title: "Combining Windows & ChatGPT for Daily Productivity", summary: "Everyday desktop shortcuts, clipboard habits, and text workflows that save time." },
+        { id: 27, num: "#27", category: "Work, Marketing & Money", title: "Viral ChatGPT Prompt Patterns & Structures", summary: "Reusable prompt templates for ideation, rewriting, and content planning." },
+        { id: 28, num: "#28", category: "Work, Marketing & Money", title: "Instagram Editing Workflow & Visual Polish", summary: "Color grading, framing, pacing, and editing steps for feed posts and Reels." },
+        { id: 29, num: "#29", category: "Work, Marketing & Money", title: "Unlimited AI Tool Access & Workflow Hacks", summary: "Managing usage limits and chaining free or low-cost tiers effectively." },
+        { id: 30, num: "#30", category: "Work, Marketing & Money", title: "Start-to-Finish Content Production & Publishing System", summary: "End-to-end production system for taking a raw idea to a finished, published asset." },
+        { id: 31, num: "BP #01", category: "Breakout Patterns", title: "Breakout Insight: What Drives High-Multiplier Views (2x–3.4x)", summary: "High-multiplier videos pair a clear transformation or tool name with fast visual payoff and tight pacing." },
+        { id: 32, num: "BP #02", category: "Breakout Patterns", title: "Breakout Insight: Specific Tool + Timeframe / Cost Hooks", summary: "Concrete numbers (20 minutes, 1x cost, free/no watermark) set clear expectations and boost click-through." },
+        { id: 33, num: "BP #03", category: "Breakout Patterns", title: "Breakout Insight: Why Generic Tutorial Titles Underperform", summary: "Vague tutorial titles blend into feeds; clear outcomes, visual proof, and specific niches win attention." },
+        { id: 34, num: "BP #04", category: "Breakout Patterns", title: "Breakout Insight: Repeatable Series & Batch Production", summary: "Series formats (like AI video styles, UGC ads, and workflow breakdowns) compound reach across uploads." }
+      ];
+
+      let activeCategory = "All";
+      let searchQuery = "";
+      let selectedPack = null;
+      let countdownTimer = null;
+
+      function slugify(text) {
+        return text
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 50);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function buildPackText(pack) {
+        return [
+          "AI NEXUS VAULT - DOWNLOADABLE GUIDE",
+          "===================================",
+          "Item: " + pack.num + " - " + pack.title,
+          "Category: " + pack.category,
+          "Overview: " + pack.summary,
+          "",
+          "QUICK EXECUTION CHECKLIST",
+          "1. Define your exact goal, audience, and format before generating.",
+          "2. Test 2-3 variations with clear constraints and camera/style details.",
+          "3. Refine the best output and keep a swipe file of what performs.",
+          "4. Publish consistently and track audience response.",
+          "",
+          "Featured Link: " + SMARTLINK_URL,
+          "AI Tools Directory: https://ainexusdirectory.github.io/ai-tools-directory/"
+        ].join("\n");
+      }
+
+      function openSmartlinkTab() {
+        const win = window.open(SMARTLINK_URL, "_blank", "noopener,noreferrer");
+        return Boolean(win);
+      }
+
+      function downloadSelectedTxt() {
+        if (!selectedPack) return;
+        const filename = `AI-Nexus-${selectedPack.num.replace(/[^a-zA-Z0-9]+/g, "")}-${slugify(selectedPack.title)}.txt`;
+        const content = buildPackText(selectedPack);
+
+        try {
+          const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        } catch (err) {
+          const dataUri = "data:text/plain;charset=utf-8," + encodeURIComponent(content);
+          const fallbackLink = document.createElement("a");
+          fallbackLink.href = dataUri;
+          fallbackLink.download = filename;
+          document.body.appendChild(fallbackLink);
+          fallbackLink.click();
+          document.body.removeChild(fallbackLink);
+        }
+      }
+
+      function startDownloadGate(pack) {
+        const modalEl = document.getElementById("downloadModal");
+        const modalTitleEl = document.getElementById("modalTitle");
+        const modalDescEl = document.getElementById("modalDesc");
+        const modalStatusEl = document.getElementById("modalStatus");
+        const downloadReadyBtn = document.getElementById("downloadReadyBtn");
+
+        selectedPack = pack;
+        const openedTab = openSmartlinkTab();
+
+        let remaining = GATE_SECONDS;
+        modalTitleEl.textContent = pack.title;
+        modalDescEl.textContent = pack.summary;
+        downloadReadyBtn.disabled = true;
+        downloadReadyBtn.textContent = `Unlocking in ${remaining}s...`;
+        modalStatusEl.innerHTML = openedTab
+          ? `Sponsor link opened in a new tab. Your .txt file unlocks in <strong id="countdownVal">${remaining}</strong> seconds...`
+          : `Pop-up blocker may have stopped the new tab. Click <strong>Open Sponsor Link in New Tab</strong> below—your .txt file unlocks in <strong id="countdownVal">${remaining}</strong> seconds...`;
+        modalEl.classList.add("active");
+
+        clearInterval(countdownTimer);
+        countdownTimer = setInterval(() => {
+          remaining -= 1;
+          const valEl = document.getElementById("countdownVal");
+          if (valEl) valEl.textContent = Math.max(remaining, 0);
+
+          if (remaining <= 0) {
+            clearInterval(countdownTimer);
+            downloadReadyBtn.disabled = false;
+            downloadReadyBtn.textContent = `Download ${slugify(pack.title)}.txt`;
+            modalStatusEl.textContent = "Ready! Click below to download your .txt guide.";
+          } else {
+            downloadReadyBtn.textContent = `Unlocking in ${remaining}s...`;
+          }
+        }, 1000);
+      }
+
+      function closeDownloadGate() {
+        clearInterval(countdownTimer);
+        const modalEl = document.getElementById("downloadModal");
+        if (modalEl) modalEl.classList.remove("active");
+      }
+
+      function renderTabs() {
+        const tabsEl = document.getElementById("categoryTabs");
+        if (!tabsEl) return;
+        tabsEl.innerHTML = "";
+        CATEGORIES.forEach((cat) => {
+          const count = cat === "All"
+            ? PACKS.length
+            : PACKS.filter((p) => p.category === cat).length;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn" + (activeCategory === cat ? " active" : "");
+          btn.textContent = `${cat} (${count})`;
+          btn.addEventListener("click", () => {
+            activeCategory = cat;
+            renderTabs();
+            renderCards();
+          });
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function getFilteredPacks() {
+        const q = searchQuery.trim().toLowerCase();
+        return PACKS.filter((pack) => {
+          const matchesCat = activeCategory === "All" || pack.category === activeCategory;
+          const matchesSearch =
+            !q ||
+            pack.title.toLowerCase().includes(q) ||
+            pack.summary.toLowerCase().includes(q) ||
+            pack.category.toLowerCase().includes(q) ||
+            pack.num.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
+        });
+      }
+
+      function renderCards() {
+        const gridEl = document.getElementById("packsGrid");
+        const counterEl = document.getElementById("resourceCounter");
+        if (!gridEl) return;
+
+        const filtered = getFilteredPacks();
+        if (counterEl) {
+          counterEl.textContent = `${filtered.length} of ${PACKS.length} Resources Shown`;
+        }
+        gridEl.innerHTML = "";
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = `<div class="empty-state">No matching packs found. Try another keyword or switch back to <strong>All</strong>.</div>`;
+          return;
+        }
+
+        filtered.forEach((pack) => {
+          const packIdx = PACKS.findIndex((p) => p.id === pack.id);
+          const card = document.createElement("article");
+          card.className = "card";
+          card.setAttribute("data-pack-index", String(packIdx));
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="badge">${escapeHtml(pack.category)}</span>
+                <span class="card-num">ENTRY ${escapeHtml(pack.num)}</span>
+              </div>
+              <h3>${escapeHtml(pack.title)}</h3>
+              <p>${escapeHtml(pack.summary)}</p>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="card-btn">⬇ Download Pack (.TXT)</button>
+            </div>
+          `;
+          card.querySelector(".card-btn").addEventListener("click", () => startDownloadGate(pack));
+          gridEl.appendChild(card);
+        });
+      }
+
+      function initApp() {
+        const searchEl = document.getElementById("searchInput");
+        const downloadReadyBtn = document.getElementById("downloadReadyBtn");
+        const closeModalBtn = document.getElementById("closeModalBtn");
+        const modalEl = document.getElementById("downloadModal");
+
+        if (searchEl) {
+          searchEl.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderCards();
+          });
+        }
+        if (downloadReadyBtn) {
+          downloadReadyBtn.addEventListener("click", downloadSelectedTxt);
+        }
+        if (closeModalBtn) {
+          closeModalBtn.addEventListener("click", closeDownloadGate);
+        }
+        if (modalEl) {
+          modalEl.addEventListener("click", (e) => {
+            if (e.target === modalEl) closeDownloadGate();
+          });
+        }
+
+        renderTabs();
+        renderCards();
+      }
+
+      // Event delegation backup on document so card clicks always register
+      document.addEventListener("click", function (e) {
+        const btn = e.target.closest(".card-btn");
+        if (!btn) return;
+        const card = btn.closest(".card");
+        if (!card) return;
+        const idx = Number(card.getAttribute("data-pack-index"));
+        if (!Number.isNaN(idx) && PACKS[idx]) {
+          startDownloadGate(PACKS[idx]);
+        }
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
