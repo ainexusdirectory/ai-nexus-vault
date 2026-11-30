@@ -380,9 +380,55 @@
     }
 
     .card p {
-      margin: 0 0 18px;
+      margin: 0 0 12px;
       color: var(--text-muted);
       font-size: 0.9rem;
+    }
+
+    .course-meta {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+    }
+
+    .meta-chip {
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .syllabus-list {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 0.83rem;
+    }
+
+    .syllabus-list li {
+      margin-bottom: 5px;
+    }
+
+    .modal-syllabus {
+      margin: 12px 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    .modal-syllabus ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .modal-syllabus li {
+      margin-bottom: 4px;
     }
 
     .card-actions {
@@ -622,6 +668,7 @@
         <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
       </div>
       <p id="modalDesc" style="margin: 0; color: var(--text-muted); font-size: 0.92rem;"></p>
+      <div class="modal-syllabus" id="modalSyllabus"></div>
       <div class="modal-status" id="modalStatus">
         Sponsor link opened in a new tab. Download unlocks in <strong id="countdownVal">5</strong> seconds...
       </div>
@@ -657,40 +704,1541 @@
       ];
 
       const PACKS = [
-        { id: 1, num: "#01", category: "AI Video Creation", title: "Ultra-Realistic AI Video Workflow (Character Consistency & Cinematic Camera)", summary: "Character consistency, lighting continuity, and cinematic camera motion workflows for realistic AI video." },
-        { id: 2, num: "#02", category: "AI Video Creation", title: "Free / Unlimited AI Video Generators & No Watermark Workflows", summary: "Free and unlimited AI video generation workflows with practical tips for avoiding watermarks." },
-        { id: 3, num: "#03", category: "AI Video Creation", title: "Save Money on AI Subscriptions & Tools (1x Cost Strategy)", summary: "Practical approaches to cutting AI tool subscription costs and avoiding duplicate billing." },
-        { id: 4, num: "#04", category: "AI Video Creation", title: "Google Veo / Flow AI Video Workflow Guide", summary: "Scene planning, shot prompting, and generation tips for Google's AI video workflow." },
-        { id: 5, num: "#05", category: "AI Video Creation", title: "All-in-One AI Subscription Value Stack", summary: "Evaluating bundled all-in-one AI plans against standalone specialized tools." },
-        { id: 6, num: "#06", category: "AI Video Creation", title: "Master Higgsfield AI in 20 Minutes (Beginner Tutorial)", summary: "Fast-start camera presets, motion controls, and beginner setup with Higgsfield AI." },
-        { id: 7, num: "#07", category: "AI Video Creation", title: "Targeting English Markets with Viral AI Video Formats", summary: "Framing hooks, pacing, and cultural cues tailored for English-speaking audiences." },
-        { id: 8, num: "#08", category: "AI Video Creation", title: "Viral AI Video Tutorial Workflow & Pacing", summary: "Step-by-step AI video creation workflow structured for strong viewer retention." },
-        { id: 9, num: "#09", category: "AI Video Creation", title: "Satisfying DIY Object Videos with AI (Free Method)", summary: "Crafting tactile, satisfying object visuals and transformations using free AI methods." },
-        { id: 10, num: "#10", category: "AI Video Creation", title: "Nature Ambient Ideas for Free AI Video", summary: "Calming atmospheric scenes, soundscapes, and ambient background visuals using free tools." },
-        { id: 11, num: "#11", category: "AI Video Creation", title: "POV Cartoon Worlds for Free Using AI", summary: "First-person POV concepts, stylized cartoon world-building, and prompt structure." },
-        { id: 12, num: "#12", category: "AI Video Creation", title: "Dance AI Video Editing & Movement Workflows", summary: "Motion rhythm, beat sync, frame transitions, and editing workflows for dance videos." },
-        { id: 13, num: "#13", category: "AI Video Creation", title: "Dance Video Creation & Remixing Guide", summary: "Practical workflow for generating, timing, and polishing AI dance clips." },
-        { id: 14, num: "#14", category: "Short-Form & Faceless", title: "AI UGC Ads Without Seedance (100% Copyable Workflow)", summary: "Repeatable AI UGC ad scripts, hooks, and creative testing workflows." },
-        { id: 15, num: "#15", category: "Short-Form & Faceless", title: "Build an AI Avatar Channel from Scratch (Full Course Blueprint)", summary: "Step-by-step roadmap for launching, scripting, and growing an AI avatar channel." },
-        { id: 16, num: "#16", category: "Apps & Building", title: "Top 5 AI App Builders in 2026 (Rapid Prototyping)", summary: "Comparing fast AI app-building workflows from initial prompt to live prototype." },
-        { id: 17, num: "#17", category: "Apps & Building", title: "No One Teaches This App Building Blueprint (Hours Workflow)", summary: "Practical shipping habits to turn app ideas into working builds within hours." },
-        { id: 18, num: "#18", category: "AI Agents & Automation", title: "Grok Bot Tutorial: Full AI Automation Workflow", summary: "Setting up automated bot steps, triggers, and task handoffs for daily workflows." },
-        { id: 19, num: "#19", category: "AI Agents & Automation", title: "AI Agent Automating Job Hunt & Application Workflows", summary: "Structuring role research, application tracking, and outreach workflows with AI agents." },
-        { id: 20, num: "#20", category: "AI Agents & Automation", title: "AI Trading Bot Research & Claude Full Build Guide", summary: "Systematic workflow for drafting trading logic, backtesting rules, and managing risk limits." },
-        { id: 21, num: "#21", category: "Work, Marketing & Money", title: "Excel Copilot Dashboard Mode & Data Workflow", summary: "Turning raw spreadsheet tables into clean visual dashboards and executive summaries." },
-        { id: 22, num: "#22", category: "Work, Marketing & Money", title: "AI SEO for Beginners (Practical Ranking Tutorial)", summary: "Topic clustering, search intent matching, and on-page optimization basics." },
-        { id: 23, num: "#23", category: "Work, Marketing & Money", title: "Why Local Businesses Lose Leads When Their Website Doesn't Convert", summary: "Fixing landing page clarity, trust signals, and call-to-action flow to convert visitors." },
-        { id: 24, num: "#24", category: "Work, Marketing & Money", title: "Smarter AI Chatbot Setup & Lead Capture Playbook", summary: "Designing conversational chatbot flows that answer questions and capture leads." },
-        { id: 25, num: "#25", category: "Work, Marketing & Money", title: "Don't Write Prompts from Scratch — Extract Them from Images", summary: "Reverse-engineering lighting, composition, and visual style from reference images into prompts." },
-        { id: 26, num: "#26", category: "Work, Marketing & Money", title: "Combining Windows & ChatGPT for Daily Productivity", summary: "Everyday desktop shortcuts, clipboard habits, and text workflows that save time." },
-        { id: 27, num: "#27", category: "Work, Marketing & Money", title: "Viral ChatGPT Prompt Patterns & Structures", summary: "Reusable prompt templates for ideation, rewriting, and content planning." },
-        { id: 28, num: "#28", category: "Work, Marketing & Money", title: "Instagram Editing Workflow & Visual Polish", summary: "Color grading, framing, pacing, and editing steps for feed posts and Reels." },
-        { id: 29, num: "#29", category: "Work, Marketing & Money", title: "Unlimited AI Tool Access & Workflow Hacks", summary: "Managing usage limits and chaining free or low-cost tiers effectively." },
-        { id: 30, num: "#30", category: "Work, Marketing & Money", title: "Start-to-Finish Content Production & Publishing System", summary: "End-to-end production system for taking a raw idea to a finished, published asset." },
-        { id: 31, num: "BP #01", category: "Breakout Patterns", title: "Breakout Insight: What Drives High-Multiplier Views (2x–3.4x)", summary: "High-multiplier videos pair a clear transformation or tool name with fast visual payoff and tight pacing." },
-        { id: 32, num: "BP #02", category: "Breakout Patterns", title: "Breakout Insight: Specific Tool + Timeframe / Cost Hooks", summary: "Concrete numbers (20 minutes, 1x cost, free/no watermark) set clear expectations and boost click-through." },
-        { id: 33, num: "BP #03", category: "Breakout Patterns", title: "Breakout Insight: Why Generic Tutorial Titles Underperform", summary: "Vague tutorial titles blend into feeds; clear outcomes, visual proof, and specific niches win attention." },
-        { id: 34, num: "BP #04", category: "Breakout Patterns", title: "Breakout Insight: Repeatable Series & Batch Production", summary: "Series formats (like AI video styles, UGC ads, and workflow breakdowns) compound reach across uploads." }
+              {
+                      "id": 1,
+                      "num": "#01",
+                      "category": "AI Video Creation",
+                      "title": "Ultra-Realistic AI Video Workflow (Character Consistency & Cinematic Camera)",
+                      "summary": "Character consistency, lighting continuity, and cinematic camera motion workflows for realistic AI video.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Ultra-Realistic AI Video Workflow (Character Consistency & Cinematic Camera)' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 2,
+                      "num": "#02",
+                      "category": "AI Video Creation",
+                      "title": "Free / Unlimited AI Video Generators & No Watermark Workflows",
+                      "summary": "Free and unlimited AI video generation workflows with practical tips for avoiding watermarks.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Free / Unlimited AI Video Generators & No Watermark Workflows' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 3,
+                      "num": "#03",
+                      "category": "AI Video Creation",
+                      "title": "Save Money on AI Subscriptions & Tools (1x Cost Strategy)",
+                      "summary": "Practical approaches to cutting AI tool subscription costs and avoiding duplicate billing.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Save Money on AI Subscriptions & Tools (1x Cost Strategy)' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 4,
+                      "num": "#04",
+                      "category": "AI Video Creation",
+                      "title": "Google Veo / Flow AI Video Workflow Guide",
+                      "summary": "Scene planning, shot prompting, and generation tips for Google's AI video workflow.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Google Veo / Flow AI Video Workflow Guide' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 5,
+                      "num": "#05",
+                      "category": "AI Video Creation",
+                      "title": "All-in-One AI Subscription Value Stack",
+                      "summary": "Evaluating bundled all-in-one AI plans against standalone specialized tools.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'All-in-One AI Subscription Value Stack' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 6,
+                      "num": "#06",
+                      "category": "AI Video Creation",
+                      "title": "Master Higgsfield AI in 20 Minutes (Beginner Tutorial)",
+                      "summary": "Fast-start camera presets, motion controls, and beginner setup with Higgsfield AI.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Master Higgsfield AI in 20 Minutes (Beginner Tutorial)' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 7,
+                      "num": "#07",
+                      "category": "AI Video Creation",
+                      "title": "Targeting English Markets with Viral AI Video Formats",
+                      "summary": "Framing hooks, pacing, and cultural cues tailored for English-speaking audiences.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Targeting English Markets with Viral AI Video Formats' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 8,
+                      "num": "#08",
+                      "category": "AI Video Creation",
+                      "title": "Viral AI Video Tutorial Workflow & Pacing",
+                      "summary": "Step-by-step AI video creation workflow structured for strong viewer retention.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Viral AI Video Tutorial Workflow & Pacing' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 9,
+                      "num": "#09",
+                      "category": "AI Video Creation",
+                      "title": "Satisfying DIY Object Videos with AI (Free Method)",
+                      "summary": "Crafting tactile, satisfying object visuals and transformations using free AI methods.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Satisfying DIY Object Videos with AI (Free Method)' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 10,
+                      "num": "#10",
+                      "category": "AI Video Creation",
+                      "title": "Nature Ambient Ideas for Free AI Video",
+                      "summary": "Calming atmospheric scenes, soundscapes, and ambient background visuals using free tools.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Nature Ambient Ideas for Free AI Video' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 11,
+                      "num": "#11",
+                      "category": "AI Video Creation",
+                      "title": "POV Cartoon Worlds for Free Using AI",
+                      "summary": "First-person POV concepts, stylized cartoon world-building, and prompt structure.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'POV Cartoon Worlds for Free Using AI' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 12,
+                      "num": "#12",
+                      "category": "AI Video Creation",
+                      "title": "Dance AI Video Editing & Movement Workflows",
+                      "summary": "Motion rhythm, beat sync, frame transitions, and editing workflows for dance videos.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Dance AI Video Editing & Movement Workflows' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 13,
+                      "num": "#13",
+                      "category": "AI Video Creation",
+                      "title": "Dance Video Creation & Remixing Guide",
+                      "summary": "Practical workflow for generating, timing, and polishing AI dance clips.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Anchor visual identity, lighting & setting before generating motion",
+                              "Lesson 2: Structure camera framing, lens feel & movement per shot",
+                              "Lesson 3: Stitch clips with rhythm, transitions & audio polish"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Visual Consistency & Scene Anchor",
+                                      "notes": [
+                                              "Lock core subject attributes (age, wardrobe, hair, color palette) in one reusable anchor description.",
+                                              "Define environment lighting (e.g., golden hour window light, neon rain, overcast studio) so cuts do not clash.",
+                                              "Generate a clean still/reference frame first before committing credits or time to motion clips."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Camera Direction & Motion Control",
+                                      "notes": [
+                                              "Specify one primary camera move per clip (slow push-in, static tripod, pan, or tracking shot) rather than stacking chaotic moves.",
+                                              "Match motion speed to mood: slow glides for drama or ambient calm, brisk cuts for high-energy hooks.",
+                                              "Keep subject action simple and readable within a 4\u20138 second generation window."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Pacing, Cleanups & Export Standards",
+                                      "notes": [
+                                              "Trim dead frames at the start and end of generated clips so transitions feel intentional.",
+                                              "Layer ambient sound, subtle foley, or voice pacing so silent AI clips feel grounded.",
+                                              "Check aspect ratio, frame rate, and watermark/artifact edges before publishing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "SUBJECT ANCHOR: [Consistent character/object/world details, wardrobe, palette]\nSCENE & LIGHTING: [Exact location, time of day, light source, atmosphere]\nCAMERA & MOTION: [Shot size, camera movement, lens feel, pacing]\nCONSTRAINTS: [No watermarks, no text overlays, steady anatomy/geometry, clean motion]",
+                      "pitfalls": [
+                              "Changing outfit or lighting words every prompt and wondering why shots look disconnected.",
+                              "Asking for complex multi-action choreography in a single generation pass.",
+                              "Leaving awkward static hold frames at the tail of clips during editing."
+                      ],
+                      "assignment": "Build a 3-shot sequence around 'Dance Video Creation & Remixing Guide' using one locked subject/style anchor and export a clean 15\u201330s draft."
+              },
+              {
+                      "id": 14,
+                      "num": "#14",
+                      "category": "Short-Form & Faceless",
+                      "title": "AI UGC Ads Without Seedance (100% Copyable Workflow)",
+                      "summary": "Repeatable AI UGC ad scripts, hooks, and creative testing workflows.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Write a 3-second scroll-stopping hook tied to viewer pain or curiosity",
+                              "Lesson 2: Script a tight modular body with clear visual proof every 2\u20134 seconds",
+                              "Lesson 3: Batch-produce variations & test retention before scaling"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Hook Architecture & Audience Fit",
+                                      "notes": [
+                                              "Lead with the outcome, contrast, or specific workflow\u2014skip long greetings or channel intros.",
+                                              "Align vocabulary and pacing with your target viewer segment so the right people stay past 3 seconds."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Modular Scripting & Visual Rhythm",
+                                      "notes": [
+                                              "Break scripts into short spoken beats paired with B-roll, screen captures, or avatar/UGC angles.",
+                                              "Eliminate filler sentences; every line should advance the promise or demonstrate a step."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Repeatable Templates & Batch Testing",
+                                      "notes": [
+                                              "Turn winning scripts into fill-in-the-blank templates so you can produce in batches without burnout.",
+                                              "Compare retention curves and click/engagement across 3\u20135 variations rather than guessing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "HOOK (0-3s): [Bold claim / specific result / relatable mistake for AI UGC Ads Without Seedance (100% Copyable Workflow)]\nBEAT 1 (3-10s): [Context + visual demonstration]\nBEAT 2 (10-20s): [Repeatable step / template / comparison]\nPAYOFF & CTA (20-30s): [Final result + clear next action]",
+                      "pitfalls": [
+                              "Writing long paragraphs meant to be read rather than spoken aloud at a natural pace.",
+                              "Relying on a single static visual for 20+ seconds without pattern resets.",
+                              "Changing every variable at once so you cannot tell what improved retention."
+                      ],
+                      "assignment": "Draft 3 hook variations and 1 full short-form script based on 'AI UGC Ads Without Seedance (100% Copyable Workflow)', then record or generate a test cut."
+              },
+              {
+                      "id": 15,
+                      "num": "#15",
+                      "category": "Short-Form & Faceless",
+                      "title": "Build an AI Avatar Channel from Scratch (Full Course Blueprint)",
+                      "summary": "Step-by-step roadmap for launching, scripting, and growing an AI avatar channel.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Write a 3-second scroll-stopping hook tied to viewer pain or curiosity",
+                              "Lesson 2: Script a tight modular body with clear visual proof every 2\u20134 seconds",
+                              "Lesson 3: Batch-produce variations & test retention before scaling"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Hook Architecture & Audience Fit",
+                                      "notes": [
+                                              "Lead with the outcome, contrast, or specific workflow\u2014skip long greetings or channel intros.",
+                                              "Align vocabulary and pacing with your target viewer segment so the right people stay past 3 seconds."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Modular Scripting & Visual Rhythm",
+                                      "notes": [
+                                              "Break scripts into short spoken beats paired with B-roll, screen captures, or avatar/UGC angles.",
+                                              "Eliminate filler sentences; every line should advance the promise or demonstrate a step."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Repeatable Templates & Batch Testing",
+                                      "notes": [
+                                              "Turn winning scripts into fill-in-the-blank templates so you can produce in batches without burnout.",
+                                              "Compare retention curves and click/engagement across 3\u20135 variations rather than guessing."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "HOOK (0-3s): [Bold claim / specific result / relatable mistake for Build an AI Avatar Channel from Scratch (Full Course Blueprint)]\nBEAT 1 (3-10s): [Context + visual demonstration]\nBEAT 2 (10-20s): [Repeatable step / template / comparison]\nPAYOFF & CTA (20-30s): [Final result + clear next action]",
+                      "pitfalls": [
+                              "Writing long paragraphs meant to be read rather than spoken aloud at a natural pace.",
+                              "Relying on a single static visual for 20+ seconds without pattern resets.",
+                              "Changing every variable at once so you cannot tell what improved retention."
+                      ],
+                      "assignment": "Draft 3 hook variations and 1 full short-form script based on 'Build an AI Avatar Channel from Scratch (Full Course Blueprint)', then record or generate a test cut."
+              },
+              {
+                      "id": 16,
+                      "num": "#16",
+                      "category": "Apps & Building",
+                      "title": "Top 5 AI App Builders in 2026 (Rapid Prototyping)",
+                      "summary": "Comparing fast AI app-building workflows from initial prompt to live prototype.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Scope a narrow MVP with one core user flow before adding features",
+                              "Lesson 2: Translate requirements into clear UI states, inputs & outputs",
+                              "Lesson 3: Test edge cases, ship fast & iterate from real usage"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Narrow MVP Scope & Core Value Loop",
+                                      "notes": [
+                                              "Define the single problem the app solves on first visit and cut non-essential settings.",
+                                              "Map inputs, processing/logic, and output clearly before writing or generating code."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Clean UI States & Error Handling",
+                                      "notes": [
+                                              "Design empty states, loading states, disabled states, and helpful error messages up front.",
+                                              "Keep navigation uncluttered so users can complete the primary action without confusion."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Rapid Shipping & Bug Triage",
+                                      "notes": [
+                                              "Test on both desktop and mobile viewports and check browser console errors.",
+                                              "Ship a working version first, log real friction points, and fix high-impact issues in short cycles."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "APP GOAL: [One-sentence outcome for Top 5 AI App Builders in 2026 (Rapid Prototyping)]\nUSER INPUTS: [Fields, filters, buttons, or uploads]\nCORE OUTPUT: [What the user sees, copies, or downloads]\nEDGE CASES: [Empty input, slow network, mobile layout, reset behavior]",
+                      "pitfalls": [
+                              "Adding 10 extra features before verifying the main user flow works end-to-end.",
+                              "Ignoring mobile layout or console errors until after sharing the link.",
+                              "Over-engineering architecture for a simple single-page tool or prototype."
+                      ],
+                      "assignment": "Write a 1-page build spec for 'Top 5 AI App Builders in 2026 (Rapid Prototyping)' listing core inputs, outputs, edge cases, and your first shippable milestone."
+              },
+              {
+                      "id": 17,
+                      "num": "#17",
+                      "category": "Apps & Building",
+                      "title": "No One Teaches This App Building Blueprint (Hours Workflow)",
+                      "summary": "Practical shipping habits to turn app ideas into working builds within hours.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Scope a narrow MVP with one core user flow before adding features",
+                              "Lesson 2: Translate requirements into clear UI states, inputs & outputs",
+                              "Lesson 3: Test edge cases, ship fast & iterate from real usage"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Narrow MVP Scope & Core Value Loop",
+                                      "notes": [
+                                              "Define the single problem the app solves on first visit and cut non-essential settings.",
+                                              "Map inputs, processing/logic, and output clearly before writing or generating code."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Clean UI States & Error Handling",
+                                      "notes": [
+                                              "Design empty states, loading states, disabled states, and helpful error messages up front.",
+                                              "Keep navigation uncluttered so users can complete the primary action without confusion."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Rapid Shipping & Bug Triage",
+                                      "notes": [
+                                              "Test on both desktop and mobile viewports and check browser console errors.",
+                                              "Ship a working version first, log real friction points, and fix high-impact issues in short cycles."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "APP GOAL: [One-sentence outcome for No One Teaches This App Building Blueprint (Hours Workflow)]\nUSER INPUTS: [Fields, filters, buttons, or uploads]\nCORE OUTPUT: [What the user sees, copies, or downloads]\nEDGE CASES: [Empty input, slow network, mobile layout, reset behavior]",
+                      "pitfalls": [
+                              "Adding 10 extra features before verifying the main user flow works end-to-end.",
+                              "Ignoring mobile layout or console errors until after sharing the link.",
+                              "Over-engineering architecture for a simple single-page tool or prototype."
+                      ],
+                      "assignment": "Write a 1-page build spec for 'No One Teaches This App Building Blueprint (Hours Workflow)' listing core inputs, outputs, edge cases, and your first shippable milestone."
+              },
+              {
+                      "id": 18,
+                      "num": "#18",
+                      "category": "AI Agents & Automation",
+                      "title": "Grok Bot Tutorial: Full AI Automation Workflow",
+                      "summary": "Setting up automated bot steps, triggers, and task handoffs for daily workflows.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Map manual bottlenecks and define clear trigger-action rules",
+                              "Lesson 2: Add guardrails, human checkpoints & structured outputs",
+                              "Lesson 3: Monitor runs, catch failures & refine prompts/rules"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Workflow Mapping & Trigger Design",
+                                      "notes": [
+                                              "Document how a task is currently done manually from start to finish before automating it.",
+                                              "Define exact triggers, required data inputs, and expected output formats."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Guardrails, Limits & Human Review",
+                                      "notes": [
+                                              "Keep irreversible or high-stakes actions behind a review step or strict rule threshold.",
+                                              "Use clear formatting rules (tables, checklists, JSON/text blocks) so downstream steps do not break."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Reliability Auditing & Continuous Tuning",
+                                      "notes": [
+                                              "Run test cases with messy or incomplete inputs to see where the workflow drifts.",
+                                              "Tighten instructions whenever outputs miss constraints or hallucinate details."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "AUTOMATION TARGET: [Grok Bot Tutorial: Full AI Automation Workflow]\nTRIGGER & INPUTS: [When it runs + what data goes in]\nSTEP-BY-STEP LOGIC: [1. Gather -> 2. Filter/Analyze -> 3. Format Output]\nSAFETY / REVIEW GATE: [What requires human check or hard limits]",
+                      "pitfalls": [
+                              "Automating a broken or unclear manual process and scaling mistakes faster.",
+                              "Giving unrestricted autonomy without verification or clear output formatting.",
+                              "Set-and-forget assumptions without checking logs after updates."
+                      ],
+                      "assignment": "Diagram a 4-step workflow for 'Grok Bot Tutorial: Full AI Automation Workflow' including inputs, output format, and a human review checkpoint."
+              },
+              {
+                      "id": 19,
+                      "num": "#19",
+                      "category": "AI Agents & Automation",
+                      "title": "AI Agent Automating Job Hunt & Application Workflows",
+                      "summary": "Structuring role research, application tracking, and outreach workflows with AI agents.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Map manual bottlenecks and define clear trigger-action rules",
+                              "Lesson 2: Add guardrails, human checkpoints & structured outputs",
+                              "Lesson 3: Monitor runs, catch failures & refine prompts/rules"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Workflow Mapping & Trigger Design",
+                                      "notes": [
+                                              "Document how a task is currently done manually from start to finish before automating it.",
+                                              "Define exact triggers, required data inputs, and expected output formats."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Guardrails, Limits & Human Review",
+                                      "notes": [
+                                              "Keep irreversible or high-stakes actions behind a review step or strict rule threshold.",
+                                              "Use clear formatting rules (tables, checklists, JSON/text blocks) so downstream steps do not break."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Reliability Auditing & Continuous Tuning",
+                                      "notes": [
+                                              "Run test cases with messy or incomplete inputs to see where the workflow drifts.",
+                                              "Tighten instructions whenever outputs miss constraints or hallucinate details."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "AUTOMATION TARGET: [AI Agent Automating Job Hunt & Application Workflows]\nTRIGGER & INPUTS: [When it runs + what data goes in]\nSTEP-BY-STEP LOGIC: [1. Gather -> 2. Filter/Analyze -> 3. Format Output]\nSAFETY / REVIEW GATE: [What requires human check or hard limits]",
+                      "pitfalls": [
+                              "Automating a broken or unclear manual process and scaling mistakes faster.",
+                              "Giving unrestricted autonomy without verification or clear output formatting.",
+                              "Set-and-forget assumptions without checking logs after updates."
+                      ],
+                      "assignment": "Diagram a 4-step workflow for 'AI Agent Automating Job Hunt & Application Workflows' including inputs, output format, and a human review checkpoint."
+              },
+              {
+                      "id": 20,
+                      "num": "#20",
+                      "category": "AI Agents & Automation",
+                      "title": "AI Trading Bot Research & Claude Full Build Guide",
+                      "summary": "Systematic workflow for drafting trading logic, backtesting rules, and managing risk limits.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Map manual bottlenecks and define clear trigger-action rules",
+                              "Lesson 2: Add guardrails, human checkpoints & structured outputs",
+                              "Lesson 3: Monitor runs, catch failures & refine prompts/rules"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Workflow Mapping & Trigger Design",
+                                      "notes": [
+                                              "Document how a task is currently done manually from start to finish before automating it.",
+                                              "Define exact triggers, required data inputs, and expected output formats."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Guardrails, Limits & Human Review",
+                                      "notes": [
+                                              "Keep irreversible or high-stakes actions behind a review step or strict rule threshold.",
+                                              "Use clear formatting rules (tables, checklists, JSON/text blocks) so downstream steps do not break."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Reliability Auditing & Continuous Tuning",
+                                      "notes": [
+                                              "Run test cases with messy or incomplete inputs to see where the workflow drifts.",
+                                              "Tighten instructions whenever outputs miss constraints or hallucinate details."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "AUTOMATION TARGET: [AI Trading Bot Research & Claude Full Build Guide]\nTRIGGER & INPUTS: [When it runs + what data goes in]\nSTEP-BY-STEP LOGIC: [1. Gather -> 2. Filter/Analyze -> 3. Format Output]\nSAFETY / REVIEW GATE: [What requires human check or hard limits]",
+                      "pitfalls": [
+                              "Automating a broken or unclear manual process and scaling mistakes faster.",
+                              "Giving unrestricted autonomy without verification or clear output formatting.",
+                              "Set-and-forget assumptions without checking logs after updates."
+                      ],
+                      "assignment": "Diagram a 4-step workflow for 'AI Trading Bot Research & Claude Full Build Guide' including inputs, output format, and a human review checkpoint."
+              },
+              {
+                      "id": 21,
+                      "num": "#21",
+                      "category": "Work, Marketing & Money",
+                      "title": "Excel Copilot Dashboard Mode & Data Workflow",
+                      "summary": "Turning raw spreadsheet tables into clean visual dashboards and executive summaries.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Excel Copilot Dashboard Mode & Data Workflow]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Excel Copilot Dashboard Mode & Data Workflow' that you can execute this week."
+              },
+              {
+                      "id": 22,
+                      "num": "#22",
+                      "category": "Work, Marketing & Money",
+                      "title": "AI SEO for Beginners (Practical Ranking Tutorial)",
+                      "summary": "Topic clustering, search intent matching, and on-page optimization basics.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for AI SEO for Beginners (Practical Ranking Tutorial)]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'AI SEO for Beginners (Practical Ranking Tutorial)' that you can execute this week."
+              },
+              {
+                      "id": 23,
+                      "num": "#23",
+                      "category": "Work, Marketing & Money",
+                      "title": "Why Local Businesses Lose Leads When Their Website Doesn't Convert",
+                      "summary": "Fixing landing page clarity, trust signals, and call-to-action flow to convert visitors.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Why Local Businesses Lose Leads When Their Website Doesn't Convert]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Why Local Businesses Lose Leads When Their Website Doesn't Convert' that you can execute this week."
+              },
+              {
+                      "id": 24,
+                      "num": "#24",
+                      "category": "Work, Marketing & Money",
+                      "title": "Smarter AI Chatbot Setup & Lead Capture Playbook",
+                      "summary": "Designing conversational chatbot flows that answer questions and capture leads.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Smarter AI Chatbot Setup & Lead Capture Playbook]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Smarter AI Chatbot Setup & Lead Capture Playbook' that you can execute this week."
+              },
+              {
+                      "id": 25,
+                      "num": "#25",
+                      "category": "Work, Marketing & Money",
+                      "title": "Don't Write Prompts from Scratch \u2014 Extract Them from Images",
+                      "summary": "Reverse-engineering lighting, composition, and visual style from reference images into prompts.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Don't Write Prompts from Scratch \u2014 Extract Them from Images]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Don't Write Prompts from Scratch \u2014 Extract Them from Images' that you can execute this week."
+              },
+              {
+                      "id": 26,
+                      "num": "#26",
+                      "category": "Work, Marketing & Money",
+                      "title": "Combining Windows & ChatGPT for Daily Productivity",
+                      "summary": "Everyday desktop shortcuts, clipboard habits, and text workflows that save time.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Combining Windows & ChatGPT for Daily Productivity]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Combining Windows & ChatGPT for Daily Productivity' that you can execute this week."
+              },
+              {
+                      "id": 27,
+                      "num": "#27",
+                      "category": "Work, Marketing & Money",
+                      "title": "Viral ChatGPT Prompt Patterns & Structures",
+                      "summary": "Reusable prompt templates for ideation, rewriting, and content planning.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Viral ChatGPT Prompt Patterns & Structures]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Viral ChatGPT Prompt Patterns & Structures' that you can execute this week."
+              },
+              {
+                      "id": 28,
+                      "num": "#28",
+                      "category": "Work, Marketing & Money",
+                      "title": "Instagram Editing Workflow & Visual Polish",
+                      "summary": "Color grading, framing, pacing, and editing steps for feed posts and Reels.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Instagram Editing Workflow & Visual Polish]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Instagram Editing Workflow & Visual Polish' that you can execute this week."
+              },
+              {
+                      "id": 29,
+                      "num": "#29",
+                      "category": "Work, Marketing & Money",
+                      "title": "Unlimited AI Tool Access & Workflow Hacks",
+                      "summary": "Managing usage limits and chaining free or low-cost tiers effectively.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Unlimited AI Tool Access & Workflow Hacks]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Unlimited AI Tool Access & Workflow Hacks' that you can execute this week."
+              },
+              {
+                      "id": 30,
+                      "num": "#30",
+                      "category": "Work, Marketing & Money",
+                      "title": "Start-to-Finish Content Production & Publishing System",
+                      "summary": "End-to-end production system for taking a raw idea to a finished, published asset.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Clarify audience intent, offer value & conversion friction points",
+                              "Lesson 2: Build repeatable systems for content, data, SEO or outreach",
+                              "Lesson 3: Measure practical outcomes & double down on what converts"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Audience Intent & Value Clarity",
+                                      "notes": [
+                                              "Start with what the reader, customer, or team needs to decide or accomplish right now.",
+                                              "Remove jargon and vague promises in favor of concrete benefits and clear next steps."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Repeatable Execution & Asset Reuse",
+                                      "notes": [
+                                              "Turn one-off tasks into checklists, templates, dashboards, or structured content clusters.",
+                                              "Reuse research and core assets across channels instead of starting from scratch each time."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Tracking & Practical Optimization",
+                                      "notes": [
+                                              "Track simple leading indicators (clicks, replies, signups, time saved, completion) weekly.",
+                                              "Refine headlines, offers, or steps based on observed behavior rather than assumptions."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "OBJECTIVE: [Measurable outcome for Start-to-Finish Content Production & Publishing System]\nTARGET AUDIENCE: [Who this is for + their main bottleneck]\nACTION SYSTEM: [Repeatable steps, inputs & weekly cadence]\nSUCCESS METRIC: [How you know the workflow is working]",
+                      "pitfalls": [
+                              "Chasing shiny tactics without a clear conversion path or audience need.",
+                              "Publishing or sending generic copy that could apply to anyone and convinces no one.",
+                              "Abandoning a system after 2 days instead of reviewing weekly results."
+                      ],
+                      "assignment": "Create an action checklist and success metric for 'Start-to-Finish Content Production & Publishing System' that you can execute this week."
+              },
+              {
+                      "id": 31,
+                      "num": "BP #01",
+                      "category": "Breakout Patterns",
+                      "title": "Breakout Insight: What Drives High-Multiplier Views (2x\u20133.4x)",
+                      "summary": "High-multiplier videos pair a clear transformation or tool name with fast visual payoff and tight pacing.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Spot why high-leverage formats earn disproportionate attention",
+                              "Lesson 2: Pair specific framing with fast payoff & clear proof",
+                              "Lesson 3: Build a repeatable series cadence that compounds over time"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Anatomy of High-Multiplier Formats",
+                                      "notes": [
+                                              "Breakout concepts usually combine a familiar topic with a sharp twist, clear constraint, or surprising contrast.",
+                                              "Viewers click when the title and visual preview promise a concrete shift in skill, speed, or output."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Specificity, Pacing & Expectation Setting",
+                                      "notes": [
+                                              "Specific details (tools, timeframes, formats, before/after states) outperform vague hype.",
+                                              "Deliver on the promise early so viewers stay engaged through the core takeaway."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Compounding Through Series & Swipe Files",
+                                      "notes": [
+                                              "Log top-performing angles, hooks, and structures in a personal swipe file with notes on why they worked.",
+                                              "Repeat proven structures across multiple topics so each new piece builds momentum."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "PATTERN FOCUS: [Breakout Insight: What Drives High-Multiplier Views (2x\u20133.4x)]\nCORE HOOK ANGLE: [Specific tool/method + clear outcome or contrast]\nRETENTION STRUCTURE: [Fast setup -> Proof/Demo -> Actionable takeaway]\nSERIES / REUSE PLAN: [How to adapt this pattern across 5 future topics]",
+                      "pitfalls": [
+                              "Copying surface style without understanding why the core idea hooked the audience.",
+                              "Overpromising in the title and delivering slow, unfocused filler.",
+                              "Treating every post as a one-off instead of building a repeatable series."
+                      ],
+                      "assignment": "Pick 3 ideas from your niche and outline how 'Breakout Insight: What Drives High-Multiplier Views (2x\u20133.4x)' applies to each one."
+              },
+              {
+                      "id": 32,
+                      "num": "BP #02",
+                      "category": "Breakout Patterns",
+                      "title": "Breakout Insight: Specific Tool + Timeframe / Cost Hooks",
+                      "summary": "Concrete numbers (20 minutes, 1x cost, free/no watermark) set clear expectations and boost click-through.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Spot why high-leverage formats earn disproportionate attention",
+                              "Lesson 2: Pair specific framing with fast payoff & clear proof",
+                              "Lesson 3: Build a repeatable series cadence that compounds over time"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Anatomy of High-Multiplier Formats",
+                                      "notes": [
+                                              "Breakout concepts usually combine a familiar topic with a sharp twist, clear constraint, or surprising contrast.",
+                                              "Viewers click when the title and visual preview promise a concrete shift in skill, speed, or output."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Specificity, Pacing & Expectation Setting",
+                                      "notes": [
+                                              "Specific details (tools, timeframes, formats, before/after states) outperform vague hype.",
+                                              "Deliver on the promise early so viewers stay engaged through the core takeaway."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Compounding Through Series & Swipe Files",
+                                      "notes": [
+                                              "Log top-performing angles, hooks, and structures in a personal swipe file with notes on why they worked.",
+                                              "Repeat proven structures across multiple topics so each new piece builds momentum."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "PATTERN FOCUS: [Breakout Insight: Specific Tool + Timeframe / Cost Hooks]\nCORE HOOK ANGLE: [Specific tool/method + clear outcome or contrast]\nRETENTION STRUCTURE: [Fast setup -> Proof/Demo -> Actionable takeaway]\nSERIES / REUSE PLAN: [How to adapt this pattern across 5 future topics]",
+                      "pitfalls": [
+                              "Copying surface style without understanding why the core idea hooked the audience.",
+                              "Overpromising in the title and delivering slow, unfocused filler.",
+                              "Treating every post as a one-off instead of building a repeatable series."
+                      ],
+                      "assignment": "Pick 3 ideas from your niche and outline how 'Breakout Insight: Specific Tool + Timeframe / Cost Hooks' applies to each one."
+              },
+              {
+                      "id": 33,
+                      "num": "BP #03",
+                      "category": "Breakout Patterns",
+                      "title": "Breakout Insight: Why Generic Tutorial Titles Underperform",
+                      "summary": "Vague tutorial titles blend into feeds; clear outcomes, visual proof, and specific niches win attention.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Spot why high-leverage formats earn disproportionate attention",
+                              "Lesson 2: Pair specific framing with fast payoff & clear proof",
+                              "Lesson 3: Build a repeatable series cadence that compounds over time"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Anatomy of High-Multiplier Formats",
+                                      "notes": [
+                                              "Breakout concepts usually combine a familiar topic with a sharp twist, clear constraint, or surprising contrast.",
+                                              "Viewers click when the title and visual preview promise a concrete shift in skill, speed, or output."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Specificity, Pacing & Expectation Setting",
+                                      "notes": [
+                                              "Specific details (tools, timeframes, formats, before/after states) outperform vague hype.",
+                                              "Deliver on the promise early so viewers stay engaged through the core takeaway."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Compounding Through Series & Swipe Files",
+                                      "notes": [
+                                              "Log top-performing angles, hooks, and structures in a personal swipe file with notes on why they worked.",
+                                              "Repeat proven structures across multiple topics so each new piece builds momentum."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "PATTERN FOCUS: [Breakout Insight: Why Generic Tutorial Titles Underperform]\nCORE HOOK ANGLE: [Specific tool/method + clear outcome or contrast]\nRETENTION STRUCTURE: [Fast setup -> Proof/Demo -> Actionable takeaway]\nSERIES / REUSE PLAN: [How to adapt this pattern across 5 future topics]",
+                      "pitfalls": [
+                              "Copying surface style without understanding why the core idea hooked the audience.",
+                              "Overpromising in the title and delivering slow, unfocused filler.",
+                              "Treating every post as a one-off instead of building a repeatable series."
+                      ],
+                      "assignment": "Pick 3 ideas from your niche and outline how 'Breakout Insight: Why Generic Tutorial Titles Underperform' applies to each one."
+              },
+              {
+                      "id": 34,
+                      "num": "BP #04",
+                      "category": "Breakout Patterns",
+                      "title": "Breakout Insight: Repeatable Series & Batch Production",
+                      "summary": "Series formats (like AI video styles, UGC ads, and workflow breakdowns) compound reach across uploads.",
+                      "level": "Course Module \u2022 3 Lessons",
+                      "duration": "30\u201345 min study + lab",
+                      "syllabus": [
+                              "Lesson 1: Spot why high-leverage formats earn disproportionate attention",
+                              "Lesson 2: Pair specific framing with fast payoff & clear proof",
+                              "Lesson 3: Build a repeatable series cadence that compounds over time"
+                      ],
+                      "lessons": [
+                              {
+                                      "name": "Lesson 1 \u2014 Anatomy of High-Multiplier Formats",
+                                      "notes": [
+                                              "Breakout concepts usually combine a familiar topic with a sharp twist, clear constraint, or surprising contrast.",
+                                              "Viewers click when the title and visual preview promise a concrete shift in skill, speed, or output."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 2 \u2014 Specificity, Pacing & Expectation Setting",
+                                      "notes": [
+                                              "Specific details (tools, timeframes, formats, before/after states) outperform vague hype.",
+                                              "Deliver on the promise early so viewers stay engaged through the core takeaway."
+                                      ]
+                              },
+                              {
+                                      "name": "Lesson 3 \u2014 Compounding Through Series & Swipe Files",
+                                      "notes": [
+                                              "Log top-performing angles, hooks, and structures in a personal swipe file with notes on why they worked.",
+                                              "Repeat proven structures across multiple topics so each new piece builds momentum."
+                                      ]
+                              }
+                      ],
+                      "promptTemplate": "PATTERN FOCUS: [Breakout Insight: Repeatable Series & Batch Production]\nCORE HOOK ANGLE: [Specific tool/method + clear outcome or contrast]\nRETENTION STRUCTURE: [Fast setup -> Proof/Demo -> Actionable takeaway]\nSERIES / REUSE PLAN: [How to adapt this pattern across 5 future topics]",
+                      "pitfalls": [
+                              "Copying surface style without understanding why the core idea hooked the audience.",
+                              "Overpromising in the title and delivering slow, unfocused filler.",
+                              "Treating every post as a one-off instead of building a repeatable series."
+                      ],
+                      "assignment": "Pick 3 ideas from your niche and outline how 'Breakout Insight: Repeatable Series & Batch Production' applies to each one."
+              }
       ];
 
       let activeCategory = "All";
@@ -715,22 +2263,62 @@
       }
 
       function buildPackText(pack) {
-        return [
-          "AI NEXUS VAULT - DOWNLOADABLE GUIDE",
-          "===================================",
-          "Item: " + pack.num + " - " + pack.title,
-          "Category: " + pack.category,
-          "Overview: " + pack.summary,
+        const lines = [
+          "====================================================================",
+          "AI NEXUS VAULT — COURSE MODULE DOCUMENT",
+          "====================================================================",
+          "Module Code : " + pack.num,
+          "Course Title: " + pack.title,
+          "Track       : " + pack.category,
+          "Format      : " + (pack.level || "Course Module • 3 Lessons") + " (" + (pack.duration || "30–45 min") + ")",
           "",
-          "QUICK EXECUTION CHECKLIST",
-          "1. Define your exact goal, audience, and format before generating.",
-          "2. Test 2-3 variations with clear constraints and camera/style details.",
-          "3. Refine the best output and keep a swipe file of what performs.",
-          "4. Publish consistently and track audience response.",
+          "MODULE OVERVIEW",
+          "---------------",
+          pack.summary,
           "",
-          "Featured Link: " + SMARTLINK_URL,
-          "AI Tools Directory: https://ainexusdirectory.github.io/ai-tools-directory/"
-        ].join("\n");
+          "COURSE SYLLABUS",
+          "---------------"
+        ];
+
+        (pack.syllabus || []).forEach((item, idx) => {
+          lines.push((idx + 1) + ". " + item);
+        });
+
+        lines.push("", "DETAILED LESSONS", "================");
+
+        (pack.lessons || []).forEach((lesson) => {
+          lines.push("", lesson.name, "-".repeat(lesson.name.length));
+          (lesson.notes || []).forEach((note) => {
+            lines.push("  * " + note);
+          });
+        });
+
+        if (pack.promptTemplate) {
+          lines.push("", "COPY-PASTE BLUEPRINT / TEMPLATE", "-------------------------------");
+          lines.push(pack.promptTemplate);
+        }
+
+        if (pack.pitfalls && pack.pitfalls.length) {
+          lines.push("", "COMMON PITFALLS TO AVOID", "------------------------");
+          pack.pitfalls.forEach((pitfall) => {
+            lines.push("  - " + pitfall);
+          });
+        }
+
+        if (pack.assignment) {
+          lines.push("", "PRACTICAL MODULE ASSIGNMENT", "---------------------------");
+          lines.push(pack.assignment);
+        }
+
+        lines.push(
+          "",
+          "====================================================================",
+          "Featured Link      : " + SMARTLINK_URL,
+          "AI Tools Directory : https://ainexusdirectory.github.io/ai-tools-directory/",
+          "===================================================================="
+        );
+
+        return lines.join("\n");
       }
 
       function openSmartlinkTab() {
@@ -777,6 +2365,13 @@
         let remaining = GATE_SECONDS;
         modalTitleEl.textContent = pack.title;
         modalDescEl.textContent = pack.summary;
+        const syllabusBox = document.getElementById("modalSyllabus");
+        if (syllabusBox) {
+          const itemsHtml = (pack.syllabus || [])
+            .map((s) => `<li>${escapeHtml(s)}</li>`)
+            .join("");
+          syllabusBox.innerHTML = `<strong>${escapeHtml(pack.level || "Course Module")} • ${escapeHtml(pack.duration || "")}</strong><ul>${itemsHtml}</ul>`;
+        }
         downloadReadyBtn.disabled = true;
         downloadReadyBtn.textContent = `Unlocking in ${remaining}s...`;
         modalStatusEl.innerHTML = openedTab
@@ -868,10 +2463,17 @@
             <div>
               <div class="card-top">
                 <span class="badge">${escapeHtml(pack.category)}</span>
-                <span class="card-num">ENTRY ${escapeHtml(pack.num)}</span>
+                <span class="card-num">MODULE ${escapeHtml(pack.num)}</span>
               </div>
               <h3>${escapeHtml(pack.title)}</h3>
+              <div class="course-meta">
+                <span class="meta-chip">${escapeHtml(pack.level || "Course Module")}</span>
+                <span class="meta-chip">${escapeHtml(pack.duration || "Self-Paced")}</span>
+              </div>
               <p>${escapeHtml(pack.summary)}</p>
+              <ul class="syllabus-list">
+                ${(pack.syllabus || []).map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+              </ul>
             </div>
             <div class="card-actions">
               <button type="button" class="card-btn">⬇ Download Pack (.TXT)</button>
