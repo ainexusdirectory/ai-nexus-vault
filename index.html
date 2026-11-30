@@ -2262,256 +2262,992 @@
           .replace(/"/g, "&quot;");
       }
 
+      const CUSTOM_COURSES = {
+        "1": {
+                "modules": [
+                        [
+                                "Module 1: Facial Mesh & Reference Board Setup",
+                                [
+                                        "Generate a 3-view reference grid (front profile, 45-degree angle, side profile) on a neutral gray background in Midjourney/Flux.",
+                                        "Use explicit prompt anchors: '28-year-old female engineer, sharp jawline, subtle freckles, wearing a plain black crewneck shirt, natural studio light, neutral gray backdrop, 8k resolution, photorealistic, neutral expression --ar 16:9 --style raw'.",
+                                        "Save the seed number and reuse the keyframe image across Kling AI, Luma Dream Machine, or Runway Gen-3 as your starting Image-to-Video (I2V) anchor."
+                                ]
+                        ],
+                        [
+                                "Module 2: Single-Vector Cinematic Camera Movement",
+                                [
+                                        "Avoid vague terms like 'cool camera move'. Direct the physics explicitly.",
+                                        "Push-in Tracking: 'Slow tracking push-in shot at 0.5m/s, 50mm lens feel, eye-level angle, static subject posture, shallow depth of field, subtle background bokeh, smooth gimbal stabilization, 24fps film motion.'",
+                                        "Orbital Pan: '360-degree orbital camera pan around the subject keeping face centered, 35mm anamorphic lens, warm side-key lighting, maintaining subject posture and facial geometry throughout rotation.'",
+                                        "Over-the-Shoulder: 'Subtle handheld movement, high-angle over-the-shoulder tracking shot, subject walking forward through illuminated fog, lens flare, film grain.'"
+                                ]
+                        ],
+                        [
+                                "Module 3: Pacing, Audio Layering & Export Standards",
+                                [
+                                        "Trim static tail frames (the first 0.5s and last 0.5s) in CapCut/Premiere to eliminate AI generation freezes.",
+                                        "Add 3 dedicated audio stems: Foley (footstep acoustics, cloth rustle), Ambient (room tone, wind), and Voiceover/Music.",
+                                        "Apply a single LUT (Kodak Portra 400 or Teal & Orange grade) across all clips to lock scene continuity."
+                                ]
+                        ]
+                ],
+                "template": "SUBJECT ANCHOR: Photorealistic 35mm portrait of [Character Description], locked facial features, [Outfit & Colors]\nENVIRONMENT & LIGHTING: [Exact location], warm side-key lighting from camera left, volumetric fog, muted cinematic tones\nCAMERA & MOTION: [Camera Command: Push-in / Arc / Dolly / Tracking], 50mm focal length, 24fps, steady motion, zero warping\nCONSTRAINTS: --no face morphing, flickering, extra limbs, text, watermarks, cartoon style",
+                "lab": "Build a 3-shot sequence (Establishing Wide Dolly -> Medium Action -> Close-up Push-in) for Pack #01, apply a unified color grade, and export a 20-second 4K master clip."
+        },
+        "2": {
+                "modules": [
+                        [
+                                "Module 1: Evaluating Free & Unlimited AI Video Tiers",
+                                [
+                                        "Audit daily credit resets across Kling AI, Hailuo AI (Minimax), Luma Dream Machine, PixVerse, and Leonardo AI.",
+                                        "Use free-tier allocation strategy: generate keyframe still images first, and only spend motion generation credits on pre-approved stills.",
+                                        "Keep queue priority efficient by running generation passes during off-peak hours (early morning)."
+                                ]
+                        ],
+                        [
+                                "Module 2: No-Watermark & Safe Headroom Framing",
+                                [
+                                        "Always structure your camera prompts to keep primary visual subjects within 80% safe center area.",
+                                        "If a platform adds a bottom-corner logo badge, render clips at 1080p, import into your video editor, and scale canvas by 105% to crop watermarks without quality loss.",
+                                        "Never use destructive blurs over logos\u2014clean canvas scaling or letterbox overlay bars maintain professional delivery."
+                                ]
+                        ],
+                        [
+                                "Module 3: Multi-Tool Hybrid Pipeline",
+                                [
+                                        "Pass initial image generation to Flux/Midjourney (Free/Cheap tier) -> Animate motion using Minimax/Hailuo or Kling -> Upscale using Krea AI or Topaz Video AI."
+                                ]
+                        ]
+                ],
+                "template": "KEYFRAME PROMPT: Photorealistic cinematic shot of [Subject], 35mm lens, 8k resolution, centered composition, high detail\nMOTION ANIMATION PROMPT: [Subject Action], subtle camera glide forward, smooth motion, high motion fidelity\nEXPORT WORKFLOW: Render 1080p -> Apply 105% Canvas Crop -> Export 24fps MP4",
+                "lab": "Create a complete 15-second visual teaser using 100% free tool tiers, applying the safe-margin crop technique and layering custom ambient audio."
+        },
+        "3": {
+                "modules": [
+                        [
+                                "Module 1: The 14-Day Subscription Audit",
+                                [
+                                        "List every active AI monthly subscription (ChatGPT Plus, Midjourney, ElevenLabs, Runway, Claude Pro, Canva, etc.).",
+                                        "Mark the 'Weekly Hours Used' and 'Unique Utility' for each. If two tools perform 80% of the same task, cancel one immediately."
+                                ]
+                        ],
+                        [
+                                "Module 2: Pay-As-You-Go & Open-Source API Stacking",
+                                [
+                                        "Replace $20/month flat-rate subscriptions with API pay-per-use keys via OpenRouter or LM Studio for text models.",
+                                        "For image/video, stack free daily credits across 3 complimentary platforms rather than paying multiple monthly tiers."
+                                ]
+                        ],
+                        [
+                                "Module 3: Lean Creator Stack Architecture",
+                                [
+                                        "Consolidate down to 3 core tools: 1 Master Intelligence Tool (Claude/ChatGPT), 1 Master Visual Generator (Midjourney/Flux/Kling), and 1 Free Desktop Editor (CapCut/DaVinci)."
+                                ]
+                        ]
+                ],
+                "template": "AUDIT MATRIX:\n- Tool Name: [Insert Tool]\n- Monthly Cost: $[Amount]\n- Hours Spent Last 14 Days: [Hours]\n- Verdict: [KEEP / PAUSE / CANCEL]\nREPLACEMENT RULE: Switch to API pay-per-use key when monthly generation volume is under 50 prompts.",
+                "lab": "Complete a full AI tool audit sheet, identify 2 duplicate subscriptions to cancel or convert to free tiers, and calculate your annual cost savings."
+        },
+        "4": {
+                "modules": [
+                        [
+                                "Module 1: Veo / Flow Scene Architecture",
+                                [
+                                        "Structure prompts around spatial clarity: Foreground, Midground, Background, and Primary Light Vector.",
+                                        "Google Veo responds best to natural language storyboards: describe physics, material reactions, and surface reflections explicitly."
+                                ]
+                        ],
+                        [
+                                "Module 2: Camera Mechanics & Environmental Depth",
+                                [
+                                        "Prompting depth: 'Wide 21mm anamorphic shot, foreground rain glistening on glass, midground character looking outward, background city neon blurring into soft bokeh.'",
+                                        "Directing motion speed: 'Slow steady tracking shot at walking pace, camera maintains 2-meter distance from subject.'"
+                                ]
+                        ],
+                        [
+                                "Module 3: Multi-Shot Pacing & Cut Matching",
+                                [
+                                        "Maintain color temperature continuity across scenes: explicitly state 'cinematic dusk lighting, 3200K warm tungsten key' in every shot prompt."
+                                ]
+                        ]
+                ],
+                "template": "VEO PROMPT FORMULA:\n[Shot Type & Lens] of [Subject & Action], set in [Detailed Environment]. [Lighting details & color grade]. Camera performs a [Precise Camera Move], 24fps cinematic motion, hyper-realistic physics.",
+                "lab": "Storyboard and generate a 3-shot narrative scene in Veo/Flow, ensuring matched lighting temperature and smooth motion pacing across cuts."
+        },
+        "5": {
+                "modules": [
+                        [
+                                "Module 1: All-in-One AI Bundles vs. Specialist Tools",
+                                [
+                                        "All-in-one suites excel at rapid prototyping, initial drafts, and centralized asset storage.",
+                                        "Specialist tools (e.g., ElevenLabs for audio, Midjourney v6 for visuals, Runway Gen-3 for video) excel at 4K production standards."
+                                ]
+                        ],
+                        [
+                                "Module 2: The Hybrid Value-Stack Workflow",
+                                [
+                                        "Use all-in-one suites for 80% of volume work (brainstorming, rough outlines, initial B-roll).",
+                                        "Reserve specialist credits strictly for high-conversion assets (hero video keyframes, voiceovers, primary landing page images)."
+                                ]
+                        ],
+                        [
+                                "Module 3: Calculating Cost Per Finished Asset",
+                                [
+                                        "Measure total cost = (Subscription Price / Usable Assets Produced per Month). Target under $0.50 per final published video or graphic."
+                                ]
+                        ]
+                ],
+                "template": "HYBRID PIPELINE SPEC:\nPhase 1 (Drafting): All-in-one suite for script & concept outline\nPhase 2 (Production): Specialist AI tool for hero image/video generation\nPhase 3 (Polishing): Free video editor for final color & audio polish",
+                "lab": "Produce one completed social video asset using a bundled app for scriptwriting and a specialist tool for the hero keyframe, recording total production time and credit usage."
+        },
+        "6": {
+                "modules": [
+                        [
+                                "Module 1: 20-Minute Higgsfield Quickstart Setup",
+                                [
+                                        "Minute 0\u20135: Prepare your high-resolution character/scene keyframe still.",
+                                        "Minute 5\u201312: Input keyframe into Higgsfield, select motion preset (Dolly Zoom, Crane Up, Orbit, Pan Right) and set motion slider to 4/10.",
+                                        "Minute 12\u201320: Render 2 variations, select the cleanest motion path, and export 1080p clip."
+                                ]
+                        ],
+                        [
+                                "Module 2: Mastering Motion Presets & Physics Controls",
+                                [
+                                        "Avoid maxing out motion strength (slider 8\u201310 causes edge distortion). Keep motion strength between 3 and 5 for photorealistic realism.",
+                                        "Combine camera motion presets with subtle character gestures (nodding, turning head, blinking) to prevent rigid frozen poses."
+                                ]
+                        ],
+                        [
+                                "Module 3: Fast-Iteration Troubleshooting",
+                                [
+                                        "If background elements warp: lower camera speed slider by 20% and simplify prompt background detail."
+                                ]
+                        ]
+                ],
+                "template": "HIGGSFIELD KEYFRAME PROMPT: High-resolution cinematic portrait of [Subject], neutral background, sharp focus, 35mm lens\nHIGGSFIELD MOTION PRESET: [Selected Preset: Crane / Orbit / Push-in]\nSETTINGS: Motion Intensity: 4 | Camera Speed: Medium | FPS: 24",
+                "lab": "Run a strict 20-minute sprint: generate 3 Higgsfield video variations from a single still frame, test different camera presets, and select the master clip."
+        },
+        "7": {
+                "modules": [
+                        [
+                                "Module 1: Hook Pacing for English-Speaking Audiences",
+                                [
+                                        "US/UK/Global English feeds demand instant payoff: state the outcome or show the contrast within the first 2.5 seconds.",
+                                        "Eliminate long channel intros or greetings. Lead with: 'Here is how to [Achieve Desired Outcome] in 30 seconds.'"
+                                ]
+                        ],
+                        [
+                                "Module 2: Caption Formatting & Mobile Safe Zones",
+                                [
+                                        "Place vertical captions in the middle third of the 9:16 screen area so Instagram/TikTok UI buttons do not obscure text.",
+                                        "Use high-contrast 2-word kinetic captions with yellow/cyan highlights on key action words."
+                                ]
+                        ],
+                        [
+                                "Module 3: Cultural Nuances & High-CTR Vocabulary",
+                                [
+                                        "Use action-oriented, direct vocabulary ('Automate', 'Blueprint', 'Instant', 'Secret Workflow') rather than passive academic phrasing."
+                                ]
+                        ]
+                ],
+                "template": "ENGLISH VIRAL HOOK SCRIPT:\n0-3s: 'Stop doing [Task] manually. Here is the exact AI system to fix it.'\n3-15s: [Step-by-step visual demonstration with screen recording/B-roll]\n15-25s: [Before vs After contrast]\n25-30s: 'Save this post and grab the full workflow template in bio.'",
+                "lab": "Write and edit a 30-second English-targeted short video using kinetic captions, checking text readability inside vertical mobile safe-zone templates."
+        },
+        "8": {
+                "modules": [
+                        [
+                                "Module 1: Retention-Driven Tutorial Editing",
+                                [
+                                        "Execute a visual reset every 2.5 to 3 seconds: alternate between screen recordings, AI animated stills, kinetic text overlays, and close-ups.",
+                                        "Maintain speech velocity at 155\u2013165 words per minute using audio truncation or jump-cuts."
+                                ]
+                        ],
+                        [
+                                "Module 2: Voiceover Polish & Sound Design",
+                                [
+                                        "Use ElevenLabs Adam/Rachel model with Stability at 0.55, Clarity at 0.75, and Style Exaggeration at 0.15.",
+                                        "Layer subtle low-volume background music (-18dB to -22dB relative to voice track)."
+                                ]
+                        ],
+                        [
+                                "Module 3: Thumbnail & Opening Frame Alignment",
+                                [
+                                        "The opening frame of the video must match the title/thumbnail promise word-for-word to prevent high drop-off rates at second 1."
+                                ]
+                        ]
+                ],
+                "template": "TUTORIAL TIMELINE BLUEPRINT:\n- 0:00-0:03: Hook statement + bold on-screen headline\n- 0:03-0:08: Fast step 1 visual demo\n- 0:08-0:15: Fast step 2 prompt/setting input\n- 0:15-0:22: Final result reveal + proof point\n- 0:22-0:28: Clear CTA (Download pack / save post)",
+                "lab": "Script, record voiceover, and edit a 28-second viral tutorial cut, executing visual resets every 3 seconds."
+        },
+        "9": {
+                "modules": [
+                        [
+                                "Module 1: Designing Tactile DIY Visual Transformations",
+                                [
+                                        "Select objects with strong texture: wood carving, clay molding, glass pouring, metallic polishing, or paper origami folding.",
+                                        "Prompting lighting: 'Macro studio photography, rim light highlighting texture, 85mm macro lens, ultra-sharp detail, 4k resolution'."
+                                ]
+                        ],
+                        [
+                                "Module 2: Smooth Motion Loop Techniques",
+                                [
+                                        "Ensure the final frame of your generated video closely matches the color and position of frame 1 to build endless looping clips.",
+                                        "Use subtle, continuous physical movement (pouring, spinning, smoothing) rather than abrupt stops."
+                                ]
+                        ],
+                        [
+                                "Module 3: ASMR Audio Pairing",
+                                [
+                                        "Pair satisfying tactile visuals with high-crispness sound effects (scraping, slicing, bubbling, clicking) amplified in sound editing."
+                                ]
+                        ]
+                ],
+                "template": "SATISFYING OBJECT PROMPT: Macro 85mm shot of [Object/Material], [Specific Physical Action: slicing/molding/polishing], bright studio lighting, subtle dust particles, ultra-realistic texture, 24fps motion, seamless loop feel.",
+                "lab": "Generate a 6-second satisfying object video loop, add matching ASMR foley sound effects, and verify smooth loop playback."
+        },
+        "10": {
+                "modules": [
+                        [
+                                "Module 1: Atmospheric Nature Scene Composition",
+                                [
+                                        "Focus on 4 elements: Rain on window glass, mountain mist movement, hearth fireplace embers, or autumn forest wind.",
+                                        "Prompting lighting: 'Soft diffused morning light, golden sunbeams piercing through pine tree mist, volumetric dust motes, cinematic 35mm lens'."
+                                ]
+                        ],
+                        [
+                                "Module 2: Slow Camera Drift & Motion Stability",
+                                [
+                                        "Keep motion slider low (2/10 or 3/10) to avoid warping natural water or leaf physics.",
+                                        "Prompting camera: 'Locked tripod shot with subtle natural leaf motion' or 'Ultra-slow pan right at 0.1m/s'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Extended Ambient Soundscape Mixing",
+                                [
+                                        "Mix multi-channel nature audio: Layer 1 (Rain/Wind base at -14dB), Layer 2 (Soft birds/wood crackle at -20dB), Layer 3 (Low drone music at -24dB)."
+                                ]
+                        ]
+                ],
+                "template": "NATURE AMBIENT PROMPT: Photorealistic 35mm wide shot of [Nature Setting], [Weather/Time of Day], gentle wind moving foliage, volumetric rays, 4k resolution, calm atmosphere, steady camera frame.",
+                "lab": "Create a 10-second high-definition ambient nature visual, mix a 3-layer soundscape, and render a seamless looping background video."
+        },
+        "11": {
+                "modules": [
+                        [
+                                "Module 1: First-Person POV Perspective Setup",
+                                [
+                                        "Structure prompts from viewer sightline: 'First-person POV wide-angle shot looking forward as hands open a glowing wooden door into a vibrant cartoon kingdom.'",
+                                        "Maintain eye-level angle (1.6m camera height) across all sequential scenes."
+                                ]
+                        ],
+                        [
+                                "Module 2: Stylized Cartoon World Consistency",
+                                [
+                                        "Lock art style descriptors across shots: 'Vibrant 3D cartoon style, soft pastel lighting, clean cel shading, Pixar-inspired environmental rendering, 8k resolution'.",
+                                        "Avoid mixing realistic textures with cartoon line art within the same scene sequence."
+                                ]
+                        ],
+                        [
+                                "Module 3: World-Building Sequence Flow",
+                                [
+                                        "Scene 1: Entering the world (Doorway/Portal) -> Scene 2: Interactive discovery (Picking up item) -> Scene 3: Wide reveal (Overview of fantasy landscape)."
+                                ]
+                        ]
+                ],
+                "template": "POV CARTOON PROMPT: First-person POV 21mm wide shot of [Action/Discovery], set in a [Cartoon World Description], Pixar aesthetic, bright vibrant color palette, soft directional lighting, high motion fidelity.",
+                "lab": "Build a 3-scene POV cartoon exploration sequence with consistent character hands and unified 3D cartoon art style."
+        },
+        "12": {
+                "modules": [
+                        [
+                                "Module 1: Dance Motion Physics & Limb Stability",
+                                [
+                                        "Keep subject framing at Medium Shot or Full Body (never crop feet or hands in dance prompts).",
+                                        "Prompting dance: 'Full body shot of a street dancer executing rhythmic hip-hop choreography, dynamic lighting, urban neon backdrop, steady tracking gimbal shot, 24fps motion fidelity'."
+                                ]
+                        ],
+                        [
+                                "Module 2: Beat-Sync Editing & Speed Ramping",
+                                [
+                                        "Mark music beat transients on your timeline. Align major motion direction changes or camera cuts precisely on 4-beat or 8-beat measures.",
+                                        "Apply subtle speed ramps (120% speed on setup -> 80% slow-motion on major dance impact)."
+                                ]
+                        ],
+                        [
+                                "Module 3: Visual Polish & Light Trails",
+                                [
+                                        "Add subtle glow or motion-blur effects in editing to smooth minor AI frame-interpolation artifacts."
+                                ]
+                        ]
+                ],
+                "template": "DANCE PROMPT: Full body 35mm shot of [Dancer Description] performing [Dance Style] in [Environment], vibrant stage lights, steady camera movement, sharp limb detail, photorealistic 24fps film motion.",
+                "lab": "Cut a 15-second dance video synced to a music beat track, incorporating speed ramping and clean full-body camera tracking."
+        },
+        "13": {
+                "modules": [
+                        [
+                                "Module 1: Creative Concept Remixing & Trends",
+                                [
+                                        "Deconstruct viral dance trends: identify core movement pattern, track tempo (BPM), and key visual gimmick.",
+                                        "Remix by swapping environment and costume (e.g., historical renaissance outfit dancing in futuristic cyberpunk alley)."
+                                ]
+                        ],
+                        [
+                                "Module 2: Iterating Keyframe Generation Passes",
+                                [
+                                        "Generate 4 keyframe still variations. Pick the keyframe with cleanest hand anatomy and balanced posture before animating."
+                                ]
+                        ],
+                        [
+                                "Module 3: Audio Sync & Re-Hooking",
+                                [
+                                        "Test 3 different opening frames to determine which visual hook yields highest 3-second watch-through rate."
+                                ]
+                        ]
+                ],
+                "template": "DANCE REMIX PROMPT: [Character in Unique Costume/Setting] performing [Trending Dance Movement], 35mm lens, vibrant color lighting, dynamic stage composition, stable motion geometry.",
+                "lab": "Take a trending dance concept, create a unique stylized visual remix, and test 2 distinct 3-second hook openings."
+        },
+        "14": {
+                "modules": [
+                        [
+                                "Module 1: High-Converting AI UGC Ad Framework",
+                                [
+                                        "UGC videos must look authentic, relatable, and unpolished\u2014avoid over-produced studio lighting.",
+                                        "Structure: Hook (0-3s) -> Problem Demonstration (3-10s) -> AI Product Solution (10-20s) -> Proof/Testimonial (20-25s) -> Direct CTA (25-30s)."
+                                ]
+                        ],
+                        [
+                                "Module 2: Scriptwriting Copy Patterns",
+                                [
+                                        "Hook Pattern: 'If you are still doing [Task] the hard way, stop scrolling.'",
+                                        "Problem Pattern: 'I wasted 10 hours every week trying to fix [Pain Point].'",
+                                        "Solution Pattern: 'Then I found this exact AI template. All you do is paste your data and click run.'"
+                                ]
+                        ],
+                        [
+                                "Module 3: Batch Creative Testing",
+                                [
+                                        "Produce 1 core script body and pair it with 3 distinct opening hook videos. Run all 3 to find the winning conversion angle."
+                                ]
+                        ]
+                ],
+                "template": "UGC AD SCRIPT TEMPLATE:\nHOOK: [Relatable Pain Point / Problem]\nBODY: 'Here is the exact step-by-step workflow I used to solve it in under 5 minutes.'\nPROOF: [Show screen recording or result]\nCTA: 'Tap the link below to get the free blueprint today.'",
+                "lab": "Script, generate, and edit 1 complete AI UGC video ad with 3 distinct hook variations ready for creative testing."
+        },
+        "15": {
+                "modules": [
+                        [
+                                "Module 1: AI Avatar Channel Architecture",
+                                [
+                                        "Select a niche focus: Daily Tech Updates, AI Productivity, Finance Tools, or Coding Blueprints.",
+                                        "Design a consistent digital presenter: lock age, outfit style, speaking voice tone, and background studio set."
+                                ]
+                        ],
+                        [
+                                "Module 2: Voice Generation & Lip Sync Polish",
+                                [
+                                        "Use HeyGen or ElevenLabs + LivePortrait/Hedra to generate natural avatar speech.",
+                                        "Set vocal inflection parameters: pace at 1.05x speed, pitch stability at 60%, clarity at 80%."
+                                ]
+                        ],
+                        [
+                                "Module 3: Weekly Automated Production Pipeline",
+                                [
+                                        "Batch production schedule: Monday (Script 5 videos with Claude) -> Tuesday (Generate audio & avatar video) -> Wednesday (Edit & caption) -> Thursday/Friday (Schedule posts)."
+                                ]
+                        ]
+                ],
+                "template": "AVATAR CHANNEL SPEC:\n- Channel Niche: [Target Niche]\n- Presenter Persona: [Visual & Voice Style]\n- Daily Post Format: 30s Quick Tip / 60s Breakdown\n- Tools Stack: Claude + ElevenLabs + HeyGen + CapCut",
+                "lab": "Build an AI Avatar Channel Blueprint document, generate a sample 45-second avatar episode, and set up your weekly batch production calendar."
+        },
+        "16": {
+                "modules": [
+                        [
+                                "Module 1: 2026 AI App Builder Landscape",
+                                [
+                                        "Compare top rapid builder workflows: Bolt.new, v0.dev, Replit Agent, FlutterFlow AI, and Bubble.",
+                                        "Select Bolt/v0 for full-stack HTML/JS/React web tools; FlutterFlow for mobile iOS/Android apps."
+                                ]
+                        ],
+                        [
+                                "Module 2: Prompting Complete Application Architecture",
+                                [
+                                        "Write complete specs: 'Build a single-page web app for [Tool Goal]. Requirements: Modern dark UI (dark bg #070a12, cyan accents #22d3ee), clean form input, real-time loading state, error handling, copy-to-clipboard button, responsive layout'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Testing & Debugging Rapid Prototypes",
+                                [
+                                        "Check 4 critical areas: Empty input form validation, mobile viewport responsiveness, API timeout fallback, and console errors."
+                                ]
+                        ]
+                ],
+                "template": "APP PROTOTYPE PROMPT:\n'Build a responsive web application that [Core Action]. Include a modern dark-mode dashboard UI, text input area, submit button with loading animation, clean markdown output box, 1-click copy button, and mobile support. Output clean single-file HTML/CSS/JS.'",
+                "lab": "Prompt and launch a working single-page AI utility tool prototype using Bolt or v0, test form inputs, and verify clean mobile layout."
+        },
+        "17": {
+                "modules": [
+                        [
+                                "Module 1: The Hours-to-Ship Development Mindset",
+                                [
+                                        "Ruthlessly trim scope for Version 1. Build ONLY 1 core input -> 1 processing logic -> 1 output display.",
+                                        "Defer user login, database storage, and complex settings tabs to Version 2."
+                                ]
+                        ],
+                        [
+                                "Module 2: Hour-by-Hour Build Sprint Schedule",
+                                [
+                                        "Hour 1: Draft input/output wireframe spec -> Hour 2: Prompt AI coding agent for v1 prototype -> Hour 3: Test edge cases & polish UI -> Hour 4: Deploy to live URL (GitHub Pages / Vercel)."
+                                ]
+                        ],
+                        [
+                                "Module 3: Rapid Shipping & Real User Feedback",
+                                [
+                                        "Share live URL immediately to collect real user friction points before spending time refactoring code."
+                                ]
+                        ]
+                ],
+                "template": "V1 SCOPE SPEC:\n- Target Problem: [Single Pain Point]\n- Input Field: [Text Area / Button]\n- Output Display: [Formatted Result Box]\n- Defer to V2: [Login, Payment, Dark/Light Toggle]",
+                "lab": "Execute a 4-hour build sprint: scope, prompt, debug, and deploy a live working web utility tool to GitHub Pages or Vercel."
+        },
+        "18": {
+                "modules": [
+                        [
+                                "Module 1: Grok Bot & Agent Automation Framework",
+                                [
+                                        "Define trigger-driven automation rules: Input Event -> Filter Criteria -> AI Processing -> Structured Output Action."
+                                ]
+                        ],
+                        [
+                                "Module 2: Writing Bulletproof System Instructions",
+                                [
+                                        "Assign explicit persona and constraints: 'You are an automated research agent. Your job is to extract 5 key data points from raw web inputs. Always return output as clean JSON formatted with keys: title, summary, key_metrics, recommendations, risk_level'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Human-in-the-Loop Review Checks",
+                                [
+                                        "Insert human verification steps before automated posting, emailing, or financial transactions."
+                                ]
+                        ]
+                ],
+                "template": "BOT SYSTEM INSTRUCTION:\nROLE: Automated Workflow Specialist\nTRIGGER: Incoming data payload\nACTION: Process input, filter noise, format into structured Markdown table\nCONSTRAINTS: No conversational fluff, return ONLY the formatted table",
+                "lab": "Design an automated bot workflow blueprint, test it with 3 messy raw text inputs, and confirm 100% structured Markdown output reliability."
+        },
+        "19": {
+                "modules": [
+                        [
+                                "Module 1: Systematizing Role Research & Match Analysis",
+                                [
+                                        "Use AI agents to parse target job descriptions and extract: Core Technical Skills, Preferred Tools, Key Deliverables, and Culture Keywords."
+                                ]
+                        ],
+                        [
+                                "Module 2: Tailoring Applications Without Generic Fluff",
+                                [
+                                        "Prompt template: 'Analyze my resume experience against this target job description. Rephrase my accomplishment bullets using action verbs matching the role without inventing facts or sounding robotic.'"
+                                ]
+                        ],
+                        [
+                                "Module 3: Automated Tracker & Outreach Cadence",
+                                [
+                                        "Build a simple tracking system for applications, follow-up dates (Day 3, Day 7), and personalized connection messages."
+                                ]
+                        ]
+                ],
+                "template": "JOB HUNT PROMPT:\n'Compare my background [Paste Resume] with this role [Paste Job Description]. Highlight 3 strong skill overlaps, 2 keyword gaps to address, and generate a tailored 150-word intro note focusing on measurable project wins.'",
+                "lab": "Run a job description through the AI match prompt, extract tailored achievement bullets, and draft a high-response outreach message."
+        },
+        "20": {
+                "modules": [
+                        [
+                                "Module 1: Algorithmic Logic & Backtest Rule Definition",
+                                [
+                                        "Define exact quantitative logic: Indicator Rules (e.g., 20 EMA crossing 50 EMA), Entry Condition, Stop Loss %, Take Profit Target %, Position Sizing Rule.",
+                                        "Disclaimer: All trading bot research is for educational and historical backtesting purposes only."
+                                ]
+                        ],
+                        [
+                                "Module 2: Claude Strategy Code Generation",
+                                [
+                                        "Prompt Claude: 'Write a Python/PineScript backtesting strategy for [Indicator Logic]. Include strict risk management parameters: max 1% account risk per trade, trailing stop-loss, and commission slippage accounting.'"
+                                ]
+                        ],
+                        [
+                                "Module 3: Overfitting Prevention & Risk Auditing",
+                                [
+                                        "Test strategy code across 3 distinct market regimes (Bull, Bear, Sideways consolidation) to prevent curve-fitting false signals."
+                                ]
+                        ]
+                ],
+                "template": "STRATEGY BLUEPRINT FORMULA:\n- Timeframe: [1H / 4H / Daily]\n- Entry Trigger: [Technical Setup]\n- Exit Rules: Stop Loss at [X]%, Take Profit at [Y]%\n- Risk Limit: Max 1% portfolio risk per trade\n- Code Request: Clean modular PineScript/Python script with performance metrics",
+                "lab": "Draft a rule-based quantitative strategy specification, generate backtesting code using Claude, and audit risk parameters across different market periods."
+        },
+        "21": {
+                "modules": [
+                        [
+                                "Module 1: Spreadsheet Data Cleaning for Copilot",
+                                [
+                                        "Standardize headers (Date, Category, Region, Revenue, Expenses, Net Profit). Eliminate merged cells, blank spacer rows, and mixed data types."
+                                ]
+                        ],
+                        [
+                                "Module 2: Prompting Excel Copilot Dashboard Views",
+                                [
+                                        "Prompting formulas: 'Create a PivotTable showing Total Revenue and Net Margin by Product Category sorted highest to lowest. Add a Slicer for Sales Region'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Executive Readout & Action Summaries",
+                                [
+                                        "Generate automated executive summaries: 'Summarize top 3 revenue growth drivers and 2 cost anomalies from this monthly P&L table in 5 bullet points'."
+                                ]
+                        ]
+                ],
+                "template": "EXCEL DASHBOARD PROMPT:\n'Analyze columns [A:F]. Generate summary metrics for Total Sales, Average Order Value, and Month-over-Month Growth. Highlight top 3 performing items and list top 2 cost outliers.'",
+                "lab": "Clean a sample spreadsheet dataset, generate a Copilot visual dashboard layout, and format a 5-bullet executive summary report."
+        },
+        "22": {
+                "modules": [
+                        [
+                                "Module 1: Search Intent & Keyword Clustering",
+                                [
+                                        "Group target search queries into 4 intent buckets: Informational ('How to...'), Commercial ('Best AI tools for...'), Transactional ('Buy...'), Navigational ('[Tool] login')."
+                                ]
+                        ],
+                        [
+                                "Module 2: AI SEO Article Structuring",
+                                [
+                                        "Structure articles for Google EEAT: Clear direct answer in paragraph 1 (Featured Snippet target) -> Logical H2/H3 subheadings -> Worked examples -> Summary table."
+                                ]
+                        ],
+                        [
+                                "Module 3: On-Page Technical Optimization",
+                                [
+                                        "Write compelling meta titles under 60 characters and meta descriptions under 155 characters containing primary target keywords."
+                                ]
+                        ]
+                ],
+                "template": "SEO OUTLINE PROMPT:\n'Create an H2/H3 article outline for search keyword [Target Keyword]. Ensure section 1 gives a direct 2-sentence answer for Featured Snippets, followed by a step-by-step guide, comparison table, and FAQ section.'",
+                "lab": "Perform keyword intent clustering for a niche topic, write a structured SEO article outline, and craft optimized meta tags."
+        },
+        "23": {
+                "modules": [
+                        [
+                                "Module 1: Identifying Conversion Friction Points",
+                                [
+                                        "Audit landing page leaks: Vague value headline, hidden contact form, lack of customer reviews/proof, slow mobile load times, weak call-to-action button."
+                                ]
+                        ],
+                        [
+                                "Module 2: Above-the-Fold Wireframe Blueprint",
+                                [
+                                        "Headline (Clear outcome in 8 words) -> Subheadline (Who it helps + how fast) -> Primary CTA Button (High contrast) -> Trust Badges / Social Proof logos."
+                                ]
+                        ],
+                        [
+                                "Module 3: High-Converting Copywriting Formulas",
+                                [
+                                        "Apply PAS Formula: Problem ('Losing leads every day?') -> Agitation ('Ad dollars wasted on bounces') -> Solution ('Our 1-click booking page converts 3x higher')."
+                                ]
+                        ]
+                ],
+                "template": "LANDING PAGE AUDIT CHECKLIST:\n[ ] Headline states clear customer outcome\n[ ] Primary CTA button visible without scrolling\n[ ] Social proof (reviews/logos) above fold\n[ ] Mobile form requires 3 or fewer fields",
+                "lab": "Audit a local business landing page, identify top 3 conversion leaks, and rewrite the above-the-fold copy using the PAS formula."
+        },
+        "24": {
+                "modules": [
+                        [
+                                "Module 1: Chatbot Conversation Flow Design",
+                                [
+                                        "Build logical branch trees: Welcome Greeting -> Quick Select Options (Pricing / Features / Book Demo) -> Qualification Questions -> Lead Capture -> Handoff."
+                                ]
+                        ],
+                        [
+                                "Module 2: Frictionless Lead Capture Tactics",
+                                [
+                                        "Collect contact information naturally after delivering initial value: 'Where should I send your custom quote breakdown? Enter your email below'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Fallback & Escalation Rules",
+                                [
+                                        "Provide clear fallback when bot confidence drops below 80%: 'I want to make sure you get the exact answer. Let me connect you with our team right away'."
+                                ]
+                        ]
+                ],
+                "template": "CHATBOT SCRIPT TEMPLATE:\nWELCOME: 'Hi there! Looking to automate your workflow or get a custom quote?'\nOPTION A: [Get Instant Quote] -> Ask 2 qualifying questions -> Collect email\nOPTION B: [Book Demo] -> Show calendar booking link\nFALLBACK: 'Let me grab an agent for you right now.'",
+                "lab": "Map out a complete 5-step chatbot conversation flow with quick-reply buttons, lead capture logic, and human fallback triggers."
+        },
+        "25": {
+                "modules": [
+                        [
+                                "Module 1: Reverse-Engineering Image Style & Composition",
+                                [
+                                        "Deconstruct any reference photo into 5 parameters: Subject & Pose, Camera Angle & Lens, Lighting Source & Quality, Color Palette, and Art Medium."
+                                ]
+                        ],
+                        [
+                                "Module 2: Translating Visuals Into Prompt Descriptors",
+                                [
+                                        "Replace vague adjectives with specific technical terms: 'cinematic lighting' -> 'soft volumetric window light, 45-degree key light, dramatic rim light'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Prompt Adaptation & Subject Swapping",
+                                [
+                                        "Keep the reverse-engineered style/lighting framework constant while inserting your own new subject or product into the prompt."
+                                ]
+                        ]
+                ],
+                "template": "REVERSE-ENGINEERED PROMPT FORMULA:\n[New Subject Description], framed in [Extracted Composition/Angle], lit by [Extracted Lighting Setup], featuring [Extracted Color Palette], shot on [Camera/Lens Type], 8k resolution --ar 16:9",
+                "lab": "Select 2 reference photographs, extract their lighting and camera parameters into structured prompt notes, and generate 2 new scenes using those parameters."
+        },
+        "26": {
+                "modules": [
+                        [
+                                "Module 1: Desktop Shortcut & Clipboard History Mastery",
+                                [
+                                        "Master Windows key shortcuts: Win + V (Clipboard History), Win + Shift + S (Screen Snipping), Win + Snap Layouts for multi-window productivity."
+                                ]
+                        ],
+                        [
+                                "Module 2: Daily ChatGPT Workflow Integration",
+                                [
+                                        "Set up instant text expansion routines for routine tasks: Email Drafting, Meeting Notes Summarization, Document Formatting, Code Cleaning."
+                                ]
+                        ],
+                        [
+                                "Module 3: Building a Personal Prompt Bank",
+                                [
+                                        "Maintain a organized local markdown file with pre-tested master prompts categorized by daily work tasks."
+                                ]
+                        ]
+                ],
+                "template": "DAILY PRODUCTIVITY PROMPT:\n'Take the following rough meeting notes [Paste Notes]. Organize them into: 1. Core Decisions Made, 2. Action Items with Assigned Owners, 3. Open Questions for Next Meeting. Keep output bulleted and concise.'",
+                "lab": "Set up your desktop clipboard workflow, build a 5-prompt daily productivity swipe file, and test it on raw meeting notes."
+        },
+        "27": {
+                "modules": [
+                        [
+                                "Module 1: Core Architecture of Viral Prompts",
+                                [
+                                        "Every master prompt requires 4 pillars: Role Persona, Context/Background, Explicit Task, and Strict Output Format."
+                                ]
+                        ],
+                        [
+                                "Module 2: Reusable Prompt Patterns",
+                                [
+                                        "Pattern 1 (Angle Generator): 'Give me 10 distinct creative angles for [Topic], categorized by Curiosity, Contrarian, and Direct Benefit'.Pattern 2 (Tone Rewriter): 'Rewrite this text for an executive audience. Make it concise, confident, and action-oriented'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Iterative Prompt Tuning",
+                                [
+                                        "Use follow-up instructions to refine: 'Trim output by 30%, remove buzzwords, and reformat key points into a Markdown comparison table'."
+                                ]
+                        ]
+                ],
+                "template": "MASTER PROMPT TEMPLATE:\n[ROLE]: Act as a senior strategist in [Industry]\n[CONTEXT]: I am creating [Deliverable] for [Target Audience]\n[TASK]: [Specific Action]\n[FORMAT]: Output as [Markdown Table / Bulleted List / JSON] under [Length Constraint]",
+                "lab": "Draft 3 master prompt templates using the 4-pillar architecture, test them across ChatGPT and Claude, and record output quality differences."
+        },
+        "28": {
+                "modules": [
+                        [
+                                "Module 1: Visual Framing & Pacing for Instagram",
+                                [
+                                        "Reels format rules: 9:16 vertical canvas, keep primary subject centered within safe zones, cut slow openings within 1.5 seconds."
+                                ]
+                        ],
+                        [
+                                "Module 2: Color Grading & Visual Polish",
+                                [
+                                        "Apply subtle visual polish: boost shadow contrast slightly (+10), lift highlights (-5), increase color vibrancy (+8) for clean mobile feed popping."
+                                ]
+                        ],
+                        [
+                                "Module 3: Cohesive Grid Aesthetic & Cover Images",
+                                [
+                                        "Design uniform Reel covers featuring high-contrast text overlay so your profile grid looks curated and professional."
+                                ]
+                        ]
+                ],
+                "template": "INSTAGRAM REEL SPEC:\n- Aspect Ratio: 9:16 vertical\n- Pacing: Cut every 2.5 seconds\n- Color: High-contrast mobile grade\n- Cover Text: 3-5 word bold title in center safe zone",
+                "lab": "Edit a 15-second vertical Instagram Reel, apply safe-zone caption placement, and design a matching grid cover image."
+        },
+        "29": {
+                "modules": [
+                        [
+                                "Module 1: Managing AI Usage Limits & Quotas",
+                                [
+                                        "Maximize free/starter plans: use fast lightweight models (GPT-4o mini, Claude Haiku) for drafting, and save heavy models for final outputs."
+                                ]
+                        ],
+                        [
+                                "Module 2: Chaining Multi-Tool Workflows",
+                                [
+                                        "Chain specialized tools seamlessly: Brainstorm in Claude -> Generate Still in Flux -> Animate in Kling -> Upscale in Krea -> Edit in CapCut."
+                                ]
+                        ],
+                        [
+                                "Module 3: Preventing Credit Waste",
+                                [
+                                        "Always review and refine text prompts fully BEFORE hitting generate on credit-based video or image tools."
+                                ]
+                        ]
+                ],
+                "template": "MULTI-TOOL CHAIN MAP:\nStep 1 (Idea): Text Model (Free)\nStep 2 (Visual): Image Generator (Fast tier)\nStep 3 (Motion): Video Generator (1 pass with locked seed)\nStep 4 (Polish): Local Editor (Free)",
+                "lab": "Map out a 4-step multi-tool AI pipeline, execute a complete project pass with zero wasted retries, and document credit efficiency."
+        },
+        "30": {
+                "modules": [
+                        [
+                                "Module 1: Start-to-Finish Content Pipeline",
+                                [
+                                        "Systematize content creation: Idea Capture -> Locked Outline -> Asset Production -> Quality Audit -> Scheduling."
+                                ]
+                        ],
+                        [
+                                "Module 2: Batch Scripting & Asset Assembly",
+                                [
+                                        "Block dedicated focus sessions: Script 5 pieces of content in 1 session rather than context-switching daily."
+                                ]
+                        ],
+                        [
+                                "Module 3: Post-Publishing Performance Audit",
+                                [
+                                        "Track performance weekly: double down on formats yielding high save-rates and shares, adjust weak hooks."
+                                ]
+                        ]
+                ],
+                "template": "CONTENT PIPELINE AUDIT SHEET:\n- Idea Title: [Insert Topic]\n- Status: [Draft / Outline / Ready / Published]\n- Asset Links: [Script / Image / Video]\n- Performance Metric: [Views / Saves / Clicks]",
+                "lab": "Execute a full content pipeline run: turn 1 raw idea into a fully scripted, visually generated, and scheduled post asset."
+        },
+        "31": {
+                "modules": [
+                        [
+                                "Module 1: Anatomy of High-Multiplier Outlier Content",
+                                [
+                                        "High-multiplier videos (2x-3.4x average channel views) share 3 traits: Immediate visual proof, broad audience curiosity, and simple actionable takeaway."
+                                ]
+                        ],
+                        [
+                                "Module 2: Visual Payoff Mechanics",
+                                [
+                                        "Deliver the visual core of your headline in the first 3 seconds to validate viewer click intent instantly."
+                                ]
+                        ],
+                        [
+                                "Module 3: Ethical Pattern Replication",
+                                [
+                                        "Study successful structural patterns in your niche and apply those visual pacing frameworks to your original content topics."
+                                ]
+                        ]
+                ],
+                "template": "OUTLIER PATTERN BLUEPRINT:\n- Visual Hook: Immediate proof of topic promise\n- Pacing: Fast step presentation without filler\n- Takeaway: Single copyable prompt or action step",
+                "lab": "Analyze 3 outlier videos in your niche, break down their structural hook patterns, and outline an original video using those mechanics."
+        },
+        "32": {
+                "modules": [
+                        [
+                                "Module 1: The Power of Specificity in Hooks",
+                                [
+                                        "Specific hooks ('Build an AI App in 20 Minutes for $0') outperform vague hooks ('How to Make AI Apps') by setting clear expectations."
+                                ]
+                        ],
+                        [
+                                "Module 2: Pairing Numbers With Authentic Proof",
+                                [
+                                        "Always back up numerical hooks with on-screen proof: show the timer running, the $0 invoice, or the clean final output."
+                                ]
+                        ],
+                        [
+                                "Module 3: Hook Split-Testing Strategy",
+                                [
+                                        "Test 3 numerical hook styles: Time-focused ('In 10 Mins'), Cost-focused ('100% Free Tier'), Result-focused ('3x Conversion Boost')."
+                                ]
+                        ]
+                ],
+                "template": "NUMERICAL HOOK FORMULA:\n'[Specific Tool] + [Timeframe or Cost Constraint] + [Tangible Result]'\nExample: 'Master Higgsfield AI in 20 Minutes Without Paid Subscriptions.'",
+                "lab": "Draft 5 specific numerical hooks for your next content topic and pair each hook with an on-screen visual proof element."
+        },
+        "33": {
+                "modules": [
+                        [
+                                "Module 1: Why Generic Titles Underperform",
+                                [
+                                        "Generic titles blend into algorithm noise. Specific outcome-focused titles grab attention in crowded feeds."
+                                ]
+                        ],
+                        [
+                                "Module 2: Re-Writing Generic Headlines Into Winners",
+                                [
+                                        "Generic: 'AI Video Tutorial' -> Outlier: 'Ultra-Realistic AI Video Workflow (Character Consistency & Camera Controls)'."
+                                ]
+                        ],
+                        [
+                                "Module 3: Title & Opening Frame Synchronization",
+                                [
+                                        "Ensure your video opening spoken line and title text use matching key words to reinforce viewer retention."
+                                ]
+                        ]
+                ],
+                "template": "HEADLINE REWRITER FORMULA:\nGeneric Headline + [Target Audience] + [Specific Workflow/Tool] + [Desired Outcome] = High-CTR Outlier Headline",
+                "lab": "Take 5 generic tutorial titles from your niche and rewrite each into high-CTR, outcome-driven outlier titles."
+        },
+        "34": {
+                "modules": [
+                        [
+                                "Module 1: Turning One-Off Posts Into Compounding Series",
+                                [
+                                        "Series formats (e.g., 'Episode 1: AI Apps That Feel Illegal to Know') build viewer return rates and channel authority."
+                                ]
+                        ],
+                        [
+                                "Module 2: Batch Production Architecture",
+                                [
+                                        "Produce 3-5 episodes of a series in a single batch session to maintain visual consistency and save setup time."
+                                ]
+                        ],
+                        [
+                                "Module 3: Series Evolution & Audience Feedback",
+                                [
+                                        "Use audience comments and save counts to refine topics for future episodes in the series."
+                                ]
+                        ]
+                ],
+                "template": "SERIES ARCHITECTURE SPEC:\n- Series Title: [Recurring Theme Name]\n- Episode Structure: Hook (0-3s) -> 3 Fast Examples -> Save CTA\n- Batch Output Goal: 4 episodes per batch sprint",
+                "lab": "Design a 4-part recurring content series concept, outline all 4 episodes, and draft scripts for Episode 1 and Episode 2."
+        }
+};
+
       function buildPackText(pack) {
         const title = pack.title || "AI Nexus Guide";
         const cat = pack.category || "General AI";
         const num = pack.num || "#00";
         const summary = pack.summary || "";
+        const idNum = Number(pack.id);
+        const custom = CUSTOM_COURSES[idNum];
 
-        let deepContent = "";
-
-        if (cat === "AI Video Creation") {
-          deepContent = [
-            "--------------------------------------------------------------------",
-            "1. EXECUTIVE SUMMARY & FOUNDATIONAL PRINCIPLES",
-            "--------------------------------------------------------------------",
-            "Generating cinematic AI video requires balancing character identity, camera motion physics, and lighting continuity.",
-            "Without explicit constraints, AI generators produce flickering faces, unnatural morphing, and inconsistent clip cuts.",
-            "This master blueprint provides the end-to-end framework to achieve professional production quality.",
-            "",
-            "Core Pillars:",
-            "  - Identity Anchoring: Lock facial geometry using reference still seeds.",
-            "  - Motion Constraints: Use single-vector camera commands (pan, zoom, tilt) rather than multi-action prompts.",
-            "  - Lighting Continuity: Maintain key light direction, color temperature, and color grade across every generation.",
-            "",
-            "--------------------------------------------------------------------",
-            "2. STEP-BY-STEP PRODUCTION WORKFLOW",
-            "--------------------------------------------------------------------",
-            "Step 1: Character Reference Sheet (Midjourney / Flux)",
-            "  * Generate a 3-view reference grid (front, 45-degree angle, side profile) on a neutral studio background.",
-            "  * Lock facial attributes: age, bone structure, eye color, hair texture, and outfit palette.",
-            "  * Prompt Example: '35mm portrait reference grid of character, neutral lighting, gray backdrop, sharp focus --ar 16:9 --style raw'.",
-            "",
-            "Step 2: Keyframe Selection & Image-to-Video Anchor",
-            "  * Never generate video straight from pure text if facial consistency is needed.",
-            "  * Pass the keyframe image into Kling AI, Luma Dream Machine, or Runway Gen-3 as the image input.",
-            "  * Set Image Weight / Prompt Strength to 0.75 - 0.85 to lock character features before adding motion.",
-            "",
-            "Step 3: Precise Camera Movement Directing",
-            "  * Avoid vague terms like 'cool camera move'. Use exact cinematic terminology.",
-            "  * Push-in Tracking: 'Slow camera push-in at 0.5m/s, 50mm lens, eye-level, shallow depth of field, static subject pose.'",
-            "  * Orbital Pan: '360-degree orbit around subject, keeping face centered, 35mm lens, warm key light from left.'",
-            "  * Over-the-Shoulder: 'Subtle handheld movement, high-angle over-the-shoulder tracking shot through atmospheric fog.'",
-            "",
-            "Step 4: Post-Production Upscaling & Audio Layering",
-            "  * Run raw 720p/1080p clips through Topaz Video AI for 60fps motion smoothing and 4K upscaling.",
-            "  * Apply a single LUT (Look-Up Table) across all clips in CapCut or Premiere to unify color tones.",
-            "  * Add 3 audio layers: Foley (footsteps/clothes), Ambient Environment (wind/room tone), and Voiceover/Music.",
-            "",
-            "--------------------------------------------------------------------",
-            "3. COPY-PASTE PROMPT BLUEPRINT & SETTINGS",
-            "--------------------------------------------------------------------",
-            "[IMAGE INPUT]: (Attach your character reference image)",
-            "[PROMPT]: 'Photorealistic 35mm cinematic footage of " + title + ", [Subject Action], [Key Lighting Source & Angle], camera performs a [Camera Movement], shallow depth of field, 24fps film aesthetic, steady geometry --no distortion, watermarks, text overlays, morphing faces.'",
-            "[SETTINGS]: Aspect Ratio 16:9 | Motion Speed 3/10 | Frame Rate 24fps | Seed Locked",
-            "",
-            "--------------------------------------------------------------------",
-            "4. PITFALLS TO AVOID & TROUBLESHOOTING",
-            "--------------------------------------------------------------------",
-            "  - Avoid changing outfit or lighting wording in prompts between shots.",
-            "  - Avoid requesting complex multi-action sequences in a single 5-second clip.",
-            "  - Trim dead static frames at the start and end of clips during video editing.",
-            "",
-            "--------------------------------------------------------------------",
-            "5. PRACTICAL EXERCISES & ACTIONABLE CHECKLIST",
-            "--------------------------------------------------------------------",
-            "  [ ] Task 1: Generate a 3-view reference board and save your master character seed.",
-            "  [ ] Task 2: Create a 3-shot sequence (Wide Establishing -> Medium Subject -> Close-up Push-in).",
-            "  [ ] Task 3: Assemble clips in an editor, apply a LUT, and add ambient background audio."
-          ].join("\n");
-        } else if (cat === "Short-Form & Faceless") {
-          deepContent = [
-            "--------------------------------------------------------------------",
-            "1. EXECUTIVE SUMMARY & VIRAL HOOK BLUEPRINT",
-            "--------------------------------------------------------------------",
-            "Short-form video success relies entirely on audience retention in the first 3 seconds.",
-            "Faceless channels and AI UGC ads must replace personal presence with fast visual resets, clear problem/solution hooks, and high-pacing scripts.",
-            "This document outlines the blueprint to script, produce, and scale high-retention short-form videos.",
-            "",
-            "Core Rules:",
-            "  - Hook Architecture: Lead with the result, contrast, or relatable pain point—never a greeting.",
-            "  - Visual Reset: Change the screen visual every 2 to 3 seconds using B-roll, captions, or kinetic text.",
-            "  - Audio Pacing: Keep voiceover delivery brisk (150-160 words per minute) with subtle background music.",
-            "",
-            "--------------------------------------------------------------------",
-            "2. STEP-BY-STEP SCRIPTING & PRODUCTION SYSTEM",
-            "--------------------------------------------------------------------",
-            "Step 1: Write a 3-Second Retention Hook",
-            "  * Pattern A (Curiosity & Shock): '99% of people are doing [Task] wrong, here is the secret workflow...'",
-            "  * Pattern B (Direct Benefit): 'How to automate [Outcome] in under 5 minutes without spending a dollar.'",
-            "  * Pattern C (Visual Proof): 'I tested 10 different AI tools for 30 days—here are the top 2 that actually work.'",
-            "",
-            "Step 2: Script a Modular Body (10 to 30 Seconds)",
-            "  * Beat 1 (0-3s): Hook + Bold Claim.",
-            "  * Beat 2 (3-10s): Problem Demonstration + Contrast.",
-            "  * Beat 3 (10-25s): Step-by-Step AI Solution + Screen Recording / Visual Proof.",
-            "  * Beat 4 (25-30s): Clear Call-to-Action (Save this post, click link in bio).",
-            "",
-            "Step 3: AI Voiceover & B-Roll Generation",
-            "  * Voiceover: ElevenLabs (Adam, Rachel, or Marcus voice model) with stability at 0.50 and clarity at 0.75.",
-            "  * B-Roll: Generate cinematic clip loops using Midjourney/Flux stills animated through Runway or Luma.",
-            "  * Captions: Auto-generate bold kinetic captions (CapCut / AutoCap) with 1-2 words highlighted per line.",
-            "",
-            "Step 4: Batch Testing & Scaling Strategy",
-            "  * Never rely on 1 video. Create 3 hook variations for the same script body.",
-            "  * Compare retention curves in analytics: double down on hooks with >60% retention at 3 seconds.",
-            "",
-            "--------------------------------------------------------------------",
-            "3. COPY-PASTE SCRIPT TEMPLATE",
-            "--------------------------------------------------------------------",
-            "HOOK (0-3s): 'Stop scrolling if you want to master " + title + ". Here is the exact system.'",
-            "BODY (3-20s): 'First, open your tool and set the key parameter. Next, run this prompt formula. Notice how the output turns out perfectly aligned without extra editing.'",
-            "CTA (20-30s): 'Save this guide for your next video workflow and check the full pack link in bio!'",
-            "",
-            "--------------------------------------------------------------------",
-            "4. COMMON PITFALLS & SOLUTIONS",
-            "--------------------------------------------------------------------",
-            "  - Avoid long intros or channel announcements at the start.",
-            "  - Avoid quiet voiceovers without background music to fill silence.",
-            "  - Avoid visual clutter or hard-to-read small fonts on vertical mobile screens.",
-            "",
-            "--------------------------------------------------------------------",
-            "5. ACTIONABLE CHECKLIST",
-            "--------------------------------------------------------------------",
-            "  [ ] Task 1: Draft 3 distinct hook headlines for '" + title + "'.",
-            "  [ ] Task 2: Generate an ElevenLabs voiceover track (30s length).",
-            "  [ ] Task 3: Assemble vertical 9:16 video with kinetic captions and export."
-          ].join("\n");
-        } else if (cat === "Apps & Building") {
-          deepContent = [
-            "--------------------------------------------------------------------",
-            "1. EXECUTIVE SUMMARY & MVP ARCHITECTURE",
-            "--------------------------------------------------------------------",
-            "Building AI applications in 2026 does not require months of custom code.",
-            "The fastest way to launch a functional tool is to scope a tight MVP (Minimum Viable Product), build a clean user input/output interface, and integrate robust error handling.",
-            "This guide walks you through rapid prototyping from concept to shippable product.",
-            "",
-            "Core Principles:",
-            "  - Single Core Value Loop: Fix 1 target problem exceptionally well before adding extra tabs.",
-            "  - Input Clarity: Use clean forms, clear labels, and sensible default parameters.",
-            "  - Fast Delivery: Build responsive single-page web applications using HTML/JS, React, or no-code platforms.",
-            "",
-            "--------------------------------------------------------------------",
-            "2. STEP-BY-STEP PROTOTYPING BLUEPRINT",
-            "--------------------------------------------------------------------",
-            "Step 1: Scoping Inputs & Logic Flows",
-            "  * Define primary user input (e.g., text prompt, URL, file upload).",
-            "  * Define serverless processing or API call structure (e.g., OpenAI API, Anthropic Claude, custom Worker).",
-            "  * Define visible output component (e.g., generated text, clean markdown table, code block, downloadable file).",
-            "",
-            "Step 2: UI/UX & Responsive Layout",
-            "  * Keep header clean with product title and status badge.",
-            "  * Place input control front-and-center with auto-focus and clear placeholder hints.",
-            "  * Include loading states (spinners or progress bars) during async API processing.",
-            "",
-            "Step 3: Error Handling & Edge Cases",
-            "  * Empty Input Guard: Prevent submissions if fields are blank.",
-            "  * Rate Limit Notice: Display friendly retry prompts if server APIs return 429 errors.",
-            "  * Copy/Export Buttons: Provide 1-click 'Copy to Clipboard' and 'Download Output' buttons.",
-            "",
-            "--------------------------------------------------------------------",
-            "3. COPY-PASTE TECHNICAL SPEC & BUILD PROMPT",
-            "--------------------------------------------------------------------",
-            "PROMPT FOR AI CODING AGENT:",
-            "'Build a responsive single-page web application for " + title + ". The app must feature a dark modern UI (CSS variables for dark bg #070a12, cyan accents #22d3ee), a text input form with submit button, real-time loading feedback, error handling for empty states, and a 1-click copy output button. Write complete clean HTML, CSS, and JavaScript in a single file.'",
-            "",
-            "--------------------------------------------------------------------",
-            "4. PITFALLS TO AVOID",
-            "--------------------------------------------------------------------",
-            "  - Avoid over-complicating settings before confirming core logic works.",
-            "  - Avoid failing to test mobile layouts and small screen buttons.",
-            "  - Avoid missing fallback error messages when API connections timeout.",
-            "",
-            "--------------------------------------------------------------------",
-            "5. ACTIONABLE CHECKLIST",
-            "--------------------------------------------------------------------",
-            "  [ ] Task 1: Draft the 1-page requirement spec for '" + title + "'.",
-            "  [ ] Task 2: Build and test the responsive HTML/JS prototype locally.",
-            "  [ ] Task 3: Deploy to GitHub Pages or Cloudflare for live user testing."
-          ].join("\n");
-        } else {
-          deepContent = [
-            "--------------------------------------------------------------------",
-            "1. EXECUTIVE SUMMARY & WORKFLOW BLUEPRINT",
-            "--------------------------------------------------------------------",
-            "High-leverage AI adoption requires structured systems, reusable templates, and continuous auditing.",
-            "Whether automating routine work, running growth campaigns, or analyzing data, following a standardized framework ensures consistent execution and saves hours weekly.",
-            "This comprehensive master guide provides the complete framework for " + title + ".",
-            "",
-            "Core Framework:",
-            "  - Input Structuring: Format prompts and data payloads with explicit context and constraints.",
-            "  - Process Automation: Map manual steps into repeatable, trigger-driven sequences.",
-            "  - Output Quality Control: Verification steps, double-checking logic, and formatting outputs for instant use.",
-            "",
-            "--------------------------------------------------------------------",
-            "2. STEP-BY-STEP IMPLEMENTATION GUIDE",
-            "--------------------------------------------------------------------",
-            "Step 1: Audit Manual Friction & Inputs",
-            "  * Identify repetitive manual work, data entry bottlenecks, or formatting tasks.",
-            "  * Document current inputs, desired end-state outputs, and edge cases.",
-            "",
-            "Step 2: Construct Structured Prompts & Workflows",
-            "  * Use role assignment: 'Act as a senior expert in " + cat + ".'",
-            "  * Provide full contextual data and clear step-by-step instructions.",
-            "  * Enforce strict formatting: Bullet points, markdown tables, or structured JSON.",
-            "",
-            "Step 3: Verification & Iterative Polish",
-            "  * Audit AI outputs for accuracy, tone alignment, and factual precision.",
-            "  * Refine master prompt instructions whenever edge cases or errors arise.",
-            "",
-            "--------------------------------------------------------------------",
-            "3. COPY-PASTE MASTER TEMPLATE",
-            "--------------------------------------------------------------------",
-            "SYSTEM PROMPT: 'Act as a top-tier strategist specializing in " + title + ". Your goal is to analyze the user input, extract core insights, eliminate fluff, and output an actionable step-by-step blueprint.'",
-            "USER INPUT: '[Insert target topic, raw notes, or data payload here]'",
-            "OUTPUT FORMAT: '[1. Key Findings | 2. Step-by-Step Plan | 3. Checklist & Deliverables]'",
-            "",
-            "--------------------------------------------------------------------",
-            "4. PITFALLS & PRO TIPS",
-            "--------------------------------------------------------------------",
-            "  - Avoid vague prompts without explicit output style rules.",
-            "  - Avoid skipping verification steps before publishing or sharing assets.",
-            "  - Store successful prompts in a centralized team swipe file for reuse.",
-            "",
-            "--------------------------------------------------------------------",
-            "5. ACTIONABLE CHECKLIST",
-            "--------------------------------------------------------------------",
-            "  [ ] Task 1: Define your target objective and gather input materials.",
-            "  [ ] Task 2: Execute the master prompt template provided above.",
-            "  [ ] Task 3: Save and integrate the output into your daily production pipeline."
-          ].join("\n");
-        }
-
-        const fullDocument = [
+        const lines = [
           "====================================================================",
-          "AI NEXUS VAULT — COMPREHENSIVE COURSE MASTERCLASS",
+          "AI NEXUS VAULT — COMPREHENSIVE MASTERCLASS GUIDE",
           "====================================================================",
           "Module Code : " + num,
           "Course Title: " + title,
           "Track       : " + cat,
-          "Format      : Masterclass Course Guide (Self-Paced Deep Study)",
-          "Overview    : " + summary,
-          "====================================================================",
+          "Level       : " + (pack.level || "Course Module • Step-by-Step Blueprint"),
+          "Est. Time   : " + (pack.duration || "45 min study + hands-on lab"),
           "",
-          deepContent,
+          "EXECUTIVE OVERVIEW",
+          "------------------",
+          summary,
+          ""
+        ];
+
+        if (custom && Array.isArray(custom.modules)) {
+          lines.push("MASTERCLASS LESSONS & STEP-BY-STEP PLAYBOOK", "===========================================");
+          custom.modules.forEach(([modTitle, bullets]) => {
+            lines.push("", modTitle, "-".repeat(modTitle.length));
+            bullets.forEach((b) => {
+              lines.push("  • " + b);
+            });
+          });
+
+          if (custom.template) {
+            lines.push("", "COPY-PASTE BLUEPRINT & WORKFLOW TEMPLATE", "---------------------------------------");
+            lines.push(custom.template);
+          }
+
+          if (custom.lab) {
+            lines.push("", "PRACTICAL STEP-BY-STEP HANDS-ON LAB", "-----------------------------------");
+            lines.push(custom.lab);
+          }
+        } else {
+          lines.push("KEY LESSONS & STEP-BY-STEP BLUEPRINT", "-----------------------------------");
+          (pack.syllabus || []).forEach((s, idx) => lines.push((idx + 1) + ". " + s));
+          if (pack.promptTemplate) {
+            lines.push("", "COPY-PASTE TEMPLATE", "-------------------", pack.promptTemplate);
+          }
+          if (pack.assignment) {
+            lines.push("", "HANDS-ON LAB", "------------", pack.assignment);
+          }
+        }
+
+        lines.push(
           "",
           "====================================================================",
           "Featured Link      : " + SMARTLINK_URL,
           "AI Tools Directory : https://ainexusdirectory.github.io/ai-tools-directory/",
           "===================================================================="
-        ].join("\n");
+        );
 
-        return fullDocument;
+        return lines.join("\n");
+      };
+
+      function buildPackText(pack) {
+        const title = pack.title || "AI Nexus Guide";
+        const cat = pack.category || "General AI";
+        const num = pack.num || "#00";
+        const summary = pack.summary || "";
+        const idNum = Number(pack.id);
+        const custom = CUSTOM_COURSES[idNum];
+
+        const lines = [
+          "====================================================================",
+          "AI NEXUS VAULT — COURSE MODULE DOCUMENT",
+          "====================================================================",
+          "Module Code : " + num,
+          "Course Title: " + title,
+          "Track       : " + cat,
+          "Level       : " + (pack.level || "Course Module • Self-Paced"),
+          "Est. Time   : " + (pack.duration || "30–45 min study + lab"),
+          "",
+          "OVERVIEW",
+          "--------",
+          summary,
+          ""
+        ];
+
+        if (custom && Array.isArray(custom.modules)) {
+          lines.push("COURSE LESSONS & STEP-BY-STEP PLAYBOOK", "======================================");
+          custom.modules.forEach(([modTitle, bullets]) => {
+            lines.push("", modTitle, "-".repeat(modTitle.length));
+            bullets.forEach((b) => {
+              lines.push("  • " + b);
+            });
+          });
+
+          if (custom.template) {
+            lines.push("", "PRACTICAL TEMPLATE / WORKSHEET", "------------------------------");
+            lines.push(custom.template);
+          }
+
+          if (custom.lab) {
+            lines.push("", "HANDS-ON PRACTICE LAB", "---------------------");
+            lines.push(custom.lab);
+          }
+        } else {
+          lines.push("KEY STEPS & PRACTICE LAB", "------------------------");
+          (pack.syllabus || []).forEach((s, idx) => lines.push((idx + 1) + ". " + s));
+          if (pack.promptTemplate) {
+            lines.push("", "TEMPLATE", "--------", pack.promptTemplate);
+          }
+          if (pack.assignment) {
+            lines.push("", "PRACTICE LAB", "------------", pack.assignment);
+          }
+        }
+
+        lines.push(
+          "",
+          "====================================================================",
+          "Featured Link      : " + SMARTLINK_URL,
+          "AI Tools Directory : https://ainexusdirectory.github.io/ai-tools-directory/",
+          "===================================================================="
+        );
+
+        return lines.join("\n");
       }
 
       function openSmartlinkTab() {
