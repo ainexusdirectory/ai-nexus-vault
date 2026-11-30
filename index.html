@@ -2263,62 +2263,255 @@
       }
 
       function buildPackText(pack) {
-        const lines = [
+        const title = pack.title || "AI Nexus Guide";
+        const cat = pack.category || "General AI";
+        const num = pack.num || "#00";
+        const summary = pack.summary || "";
+
+        let deepContent = "";
+
+        if (cat === "AI Video Creation") {
+          deepContent = [
+            "--------------------------------------------------------------------",
+            "1. EXECUTIVE SUMMARY & FOUNDATIONAL PRINCIPLES",
+            "--------------------------------------------------------------------",
+            "Generating cinematic AI video requires balancing character identity, camera motion physics, and lighting continuity.",
+            "Without explicit constraints, AI generators produce flickering faces, unnatural morphing, and inconsistent clip cuts.",
+            "This master blueprint provides the end-to-end framework to achieve professional production quality.",
+            "",
+            "Core Pillars:",
+            "  - Identity Anchoring: Lock facial geometry using reference still seeds.",
+            "  - Motion Constraints: Use single-vector camera commands (pan, zoom, tilt) rather than multi-action prompts.",
+            "  - Lighting Continuity: Maintain key light direction, color temperature, and color grade across every generation.",
+            "",
+            "--------------------------------------------------------------------",
+            "2. STEP-BY-STEP PRODUCTION WORKFLOW",
+            "--------------------------------------------------------------------",
+            "Step 1: Character Reference Sheet (Midjourney / Flux)",
+            "  * Generate a 3-view reference grid (front, 45-degree angle, side profile) on a neutral studio background.",
+            "  * Lock facial attributes: age, bone structure, eye color, hair texture, and outfit palette.",
+            "  * Prompt Example: '35mm portrait reference grid of character, neutral lighting, gray backdrop, sharp focus --ar 16:9 --style raw'.",
+            "",
+            "Step 2: Keyframe Selection & Image-to-Video Anchor",
+            "  * Never generate video straight from pure text if facial consistency is needed.",
+            "  * Pass the keyframe image into Kling AI, Luma Dream Machine, or Runway Gen-3 as the image input.",
+            "  * Set Image Weight / Prompt Strength to 0.75 - 0.85 to lock character features before adding motion.",
+            "",
+            "Step 3: Precise Camera Movement Directing",
+            "  * Avoid vague terms like 'cool camera move'. Use exact cinematic terminology.",
+            "  * Push-in Tracking: 'Slow camera push-in at 0.5m/s, 50mm lens, eye-level, shallow depth of field, static subject pose.'",
+            "  * Orbital Pan: '360-degree orbit around subject, keeping face centered, 35mm lens, warm key light from left.'",
+            "  * Over-the-Shoulder: 'Subtle handheld movement, high-angle over-the-shoulder tracking shot through atmospheric fog.'",
+            "",
+            "Step 4: Post-Production Upscaling & Audio Layering",
+            "  * Run raw 720p/1080p clips through Topaz Video AI for 60fps motion smoothing and 4K upscaling.",
+            "  * Apply a single LUT (Look-Up Table) across all clips in CapCut or Premiere to unify color tones.",
+            "  * Add 3 audio layers: Foley (footsteps/clothes), Ambient Environment (wind/room tone), and Voiceover/Music.",
+            "",
+            "--------------------------------------------------------------------",
+            "3. COPY-PASTE PROMPT BLUEPRINT & SETTINGS",
+            "--------------------------------------------------------------------",
+            "[IMAGE INPUT]: (Attach your character reference image)",
+            "[PROMPT]: 'Photorealistic 35mm cinematic footage of " + title + ", [Subject Action], [Key Lighting Source & Angle], camera performs a [Camera Movement], shallow depth of field, 24fps film aesthetic, steady geometry --no distortion, watermarks, text overlays, morphing faces.'",
+            "[SETTINGS]: Aspect Ratio 16:9 | Motion Speed 3/10 | Frame Rate 24fps | Seed Locked",
+            "",
+            "--------------------------------------------------------------------",
+            "4. PITFALLS TO AVOID & TROUBLESHOOTING",
+            "--------------------------------------------------------------------",
+            "  - Avoid changing outfit or lighting wording in prompts between shots.",
+            "  - Avoid requesting complex multi-action sequences in a single 5-second clip.",
+            "  - Trim dead static frames at the start and end of clips during video editing.",
+            "",
+            "--------------------------------------------------------------------",
+            "5. PRACTICAL EXERCISES & ACTIONABLE CHECKLIST",
+            "--------------------------------------------------------------------",
+            "  [ ] Task 1: Generate a 3-view reference board and save your master character seed.",
+            "  [ ] Task 2: Create a 3-shot sequence (Wide Establishing -> Medium Subject -> Close-up Push-in).",
+            "  [ ] Task 3: Assemble clips in an editor, apply a LUT, and add ambient background audio."
+          ].join("\n");
+        } else if (cat === "Short-Form & Faceless") {
+          deepContent = [
+            "--------------------------------------------------------------------",
+            "1. EXECUTIVE SUMMARY & VIRAL HOOK BLUEPRINT",
+            "--------------------------------------------------------------------",
+            "Short-form video success relies entirely on audience retention in the first 3 seconds.",
+            "Faceless channels and AI UGC ads must replace personal presence with fast visual resets, clear problem/solution hooks, and high-pacing scripts.",
+            "This document outlines the blueprint to script, produce, and scale high-retention short-form videos.",
+            "",
+            "Core Rules:",
+            "  - Hook Architecture: Lead with the result, contrast, or relatable pain point—never a greeting.",
+            "  - Visual Reset: Change the screen visual every 2 to 3 seconds using B-roll, captions, or kinetic text.",
+            "  - Audio Pacing: Keep voiceover delivery brisk (150-160 words per minute) with subtle background music.",
+            "",
+            "--------------------------------------------------------------------",
+            "2. STEP-BY-STEP SCRIPTING & PRODUCTION SYSTEM",
+            "--------------------------------------------------------------------",
+            "Step 1: Write a 3-Second Retention Hook",
+            "  * Pattern A (Curiosity & Shock): '99% of people are doing [Task] wrong, here is the secret workflow...'",
+            "  * Pattern B (Direct Benefit): 'How to automate [Outcome] in under 5 minutes without spending a dollar.'",
+            "  * Pattern C (Visual Proof): 'I tested 10 different AI tools for 30 days—here are the top 2 that actually work.'",
+            "",
+            "Step 2: Script a Modular Body (10 to 30 Seconds)",
+            "  * Beat 1 (0-3s): Hook + Bold Claim.",
+            "  * Beat 2 (3-10s): Problem Demonstration + Contrast.",
+            "  * Beat 3 (10-25s): Step-by-Step AI Solution + Screen Recording / Visual Proof.",
+            "  * Beat 4 (25-30s): Clear Call-to-Action (Save this post, click link in bio).",
+            "",
+            "Step 3: AI Voiceover & B-Roll Generation",
+            "  * Voiceover: ElevenLabs (Adam, Rachel, or Marcus voice model) with stability at 0.50 and clarity at 0.75.",
+            "  * B-Roll: Generate cinematic clip loops using Midjourney/Flux stills animated through Runway or Luma.",
+            "  * Captions: Auto-generate bold kinetic captions (CapCut / AutoCap) with 1-2 words highlighted per line.",
+            "",
+            "Step 4: Batch Testing & Scaling Strategy",
+            "  * Never rely on 1 video. Create 3 hook variations for the same script body.",
+            "  * Compare retention curves in analytics: double down on hooks with >60% retention at 3 seconds.",
+            "",
+            "--------------------------------------------------------------------",
+            "3. COPY-PASTE SCRIPT TEMPLATE",
+            "--------------------------------------------------------------------",
+            "HOOK (0-3s): 'Stop scrolling if you want to master " + title + ". Here is the exact system.'",
+            "BODY (3-20s): 'First, open your tool and set the key parameter. Next, run this prompt formula. Notice how the output turns out perfectly aligned without extra editing.'",
+            "CTA (20-30s): 'Save this guide for your next video workflow and check the full pack link in bio!'",
+            "",
+            "--------------------------------------------------------------------",
+            "4. COMMON PITFALLS & SOLUTIONS",
+            "--------------------------------------------------------------------",
+            "  - Avoid long intros or channel announcements at the start.",
+            "  - Avoid quiet voiceovers without background music to fill silence.",
+            "  - Avoid visual clutter or hard-to-read small fonts on vertical mobile screens.",
+            "",
+            "--------------------------------------------------------------------",
+            "5. ACTIONABLE CHECKLIST",
+            "--------------------------------------------------------------------",
+            "  [ ] Task 1: Draft 3 distinct hook headlines for '" + title + "'.",
+            "  [ ] Task 2: Generate an ElevenLabs voiceover track (30s length).",
+            "  [ ] Task 3: Assemble vertical 9:16 video with kinetic captions and export."
+          ].join("\n");
+        } else if (cat === "Apps & Building") {
+          deepContent = [
+            "--------------------------------------------------------------------",
+            "1. EXECUTIVE SUMMARY & MVP ARCHITECTURE",
+            "--------------------------------------------------------------------",
+            "Building AI applications in 2026 does not require months of custom code.",
+            "The fastest way to launch a functional tool is to scope a tight MVP (Minimum Viable Product), build a clean user input/output interface, and integrate robust error handling.",
+            "This guide walks you through rapid prototyping from concept to shippable product.",
+            "",
+            "Core Principles:",
+            "  - Single Core Value Loop: Fix 1 target problem exceptionally well before adding extra tabs.",
+            "  - Input Clarity: Use clean forms, clear labels, and sensible default parameters.",
+            "  - Fast Delivery: Build responsive single-page web applications using HTML/JS, React, or no-code platforms.",
+            "",
+            "--------------------------------------------------------------------",
+            "2. STEP-BY-STEP PROTOTYPING BLUEPRINT",
+            "--------------------------------------------------------------------",
+            "Step 1: Scoping Inputs & Logic Flows",
+            "  * Define primary user input (e.g., text prompt, URL, file upload).",
+            "  * Define serverless processing or API call structure (e.g., OpenAI API, Anthropic Claude, custom Worker).",
+            "  * Define visible output component (e.g., generated text, clean markdown table, code block, downloadable file).",
+            "",
+            "Step 2: UI/UX & Responsive Layout",
+            "  * Keep header clean with product title and status badge.",
+            "  * Place input control front-and-center with auto-focus and clear placeholder hints.",
+            "  * Include loading states (spinners or progress bars) during async API processing.",
+            "",
+            "Step 3: Error Handling & Edge Cases",
+            "  * Empty Input Guard: Prevent submissions if fields are blank.",
+            "  * Rate Limit Notice: Display friendly retry prompts if server APIs return 429 errors.",
+            "  * Copy/Export Buttons: Provide 1-click 'Copy to Clipboard' and 'Download Output' buttons.",
+            "",
+            "--------------------------------------------------------------------",
+            "3. COPY-PASTE TECHNICAL SPEC & BUILD PROMPT",
+            "--------------------------------------------------------------------",
+            "PROMPT FOR AI CODING AGENT:",
+            "'Build a responsive single-page web application for " + title + ". The app must feature a dark modern UI (CSS variables for dark bg #070a12, cyan accents #22d3ee), a text input form with submit button, real-time loading feedback, error handling for empty states, and a 1-click copy output button. Write complete clean HTML, CSS, and JavaScript in a single file.'",
+            "",
+            "--------------------------------------------------------------------",
+            "4. PITFALLS TO AVOID",
+            "--------------------------------------------------------------------",
+            "  - Avoid over-complicating settings before confirming core logic works.",
+            "  - Avoid failing to test mobile layouts and small screen buttons.",
+            "  - Avoid missing fallback error messages when API connections timeout.",
+            "",
+            "--------------------------------------------------------------------",
+            "5. ACTIONABLE CHECKLIST",
+            "--------------------------------------------------------------------",
+            "  [ ] Task 1: Draft the 1-page requirement spec for '" + title + "'.",
+            "  [ ] Task 2: Build and test the responsive HTML/JS prototype locally.",
+            "  [ ] Task 3: Deploy to GitHub Pages or Cloudflare for live user testing."
+          ].join("\n");
+        } else {
+          deepContent = [
+            "--------------------------------------------------------------------",
+            "1. EXECUTIVE SUMMARY & WORKFLOW BLUEPRINT",
+            "--------------------------------------------------------------------",
+            "High-leverage AI adoption requires structured systems, reusable templates, and continuous auditing.",
+            "Whether automating routine work, running growth campaigns, or analyzing data, following a standardized framework ensures consistent execution and saves hours weekly.",
+            "This comprehensive master guide provides the complete framework for " + title + ".",
+            "",
+            "Core Framework:",
+            "  - Input Structuring: Format prompts and data payloads with explicit context and constraints.",
+            "  - Process Automation: Map manual steps into repeatable, trigger-driven sequences.",
+            "  - Output Quality Control: Verification steps, double-checking logic, and formatting outputs for instant use.",
+            "",
+            "--------------------------------------------------------------------",
+            "2. STEP-BY-STEP IMPLEMENTATION GUIDE",
+            "--------------------------------------------------------------------",
+            "Step 1: Audit Manual Friction & Inputs",
+            "  * Identify repetitive manual work, data entry bottlenecks, or formatting tasks.",
+            "  * Document current inputs, desired end-state outputs, and edge cases.",
+            "",
+            "Step 2: Construct Structured Prompts & Workflows",
+            "  * Use role assignment: 'Act as a senior expert in " + cat + ".'",
+            "  * Provide full contextual data and clear step-by-step instructions.",
+            "  * Enforce strict formatting: Bullet points, markdown tables, or structured JSON.",
+            "",
+            "Step 3: Verification & Iterative Polish",
+            "  * Audit AI outputs for accuracy, tone alignment, and factual precision.",
+            "  * Refine master prompt instructions whenever edge cases or errors arise.",
+            "",
+            "--------------------------------------------------------------------",
+            "3. COPY-PASTE MASTER TEMPLATE",
+            "--------------------------------------------------------------------",
+            "SYSTEM PROMPT: 'Act as a top-tier strategist specializing in " + title + ". Your goal is to analyze the user input, extract core insights, eliminate fluff, and output an actionable step-by-step blueprint.'",
+            "USER INPUT: '[Insert target topic, raw notes, or data payload here]'",
+            "OUTPUT FORMAT: '[1. Key Findings | 2. Step-by-Step Plan | 3. Checklist & Deliverables]'",
+            "",
+            "--------------------------------------------------------------------",
+            "4. PITFALLS & PRO TIPS",
+            "--------------------------------------------------------------------",
+            "  - Avoid vague prompts without explicit output style rules.",
+            "  - Avoid skipping verification steps before publishing or sharing assets.",
+            "  - Store successful prompts in a centralized team swipe file for reuse.",
+            "",
+            "--------------------------------------------------------------------",
+            "5. ACTIONABLE CHECKLIST",
+            "--------------------------------------------------------------------",
+            "  [ ] Task 1: Define your target objective and gather input materials.",
+            "  [ ] Task 2: Execute the master prompt template provided above.",
+            "  [ ] Task 3: Save and integrate the output into your daily production pipeline."
+          ].join("\n");
+        }
+
+        const fullDocument = [
           "====================================================================",
-          "AI NEXUS VAULT — COURSE MODULE DOCUMENT",
+          "AI NEXUS VAULT — COMPREHENSIVE COURSE MASTERCLASS",
           "====================================================================",
-          "Module Code : " + pack.num,
-          "Course Title: " + pack.title,
-          "Track       : " + pack.category,
-          "Format      : " + (pack.level || "Course Module • 3 Lessons") + " (" + (pack.duration || "30–45 min") + ")",
+          "Module Code : " + num,
+          "Course Title: " + title,
+          "Track       : " + cat,
+          "Format      : Masterclass Course Guide (Self-Paced Deep Study)",
+          "Overview    : " + summary,
+          "====================================================================",
           "",
-          "MODULE OVERVIEW",
-          "---------------",
-          pack.summary,
-          "",
-          "COURSE SYLLABUS",
-          "---------------"
-        ];
-
-        (pack.syllabus || []).forEach((item, idx) => {
-          lines.push((idx + 1) + ". " + item);
-        });
-
-        lines.push("", "DETAILED LESSONS", "================");
-
-        (pack.lessons || []).forEach((lesson) => {
-          lines.push("", lesson.name, "-".repeat(lesson.name.length));
-          (lesson.notes || []).forEach((note) => {
-            lines.push("  * " + note);
-          });
-        });
-
-        if (pack.promptTemplate) {
-          lines.push("", "COPY-PASTE BLUEPRINT / TEMPLATE", "-------------------------------");
-          lines.push(pack.promptTemplate);
-        }
-
-        if (pack.pitfalls && pack.pitfalls.length) {
-          lines.push("", "COMMON PITFALLS TO AVOID", "------------------------");
-          pack.pitfalls.forEach((pitfall) => {
-            lines.push("  - " + pitfall);
-          });
-        }
-
-        if (pack.assignment) {
-          lines.push("", "PRACTICAL MODULE ASSIGNMENT", "---------------------------");
-          lines.push(pack.assignment);
-        }
-
-        lines.push(
+          deepContent,
           "",
           "====================================================================",
           "Featured Link      : " + SMARTLINK_URL,
           "AI Tools Directory : https://ainexusdirectory.github.io/ai-tools-directory/",
           "===================================================================="
-        );
+        ].join("\n");
 
-        return lines.join("\n");
+        return fullDocument;
       }
 
       function openSmartlinkTab() {
