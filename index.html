@@ -580,7 +580,7 @@
       <div class="pill">⚡ 2026 VIRAL TECH VAULT • FREE .TXT GUIDES &amp; BLUEPRINTS</div>
       <h1>Master AI Video, Prompting &amp; Apps in <span class="grad-text">One Nexus Hub</span></h1>
       <p>
-        Browse all 34 curated guides, prompt frameworks, workflow blueprints, and breakout creator insights. Click any pack to open the sponsor link and unlock your downloadable .txt guide.
+        Browse all 34 curated guides, prompt frameworks, workflow blueprints, and breakout creator insights. Click any pack to open the sponsor link and get your downloadable .txt guide right away.
       </p>
       <div class="hero-cta">
         <a href="#vault-packs" class="btn-primary">Explore All 34 Packs</a>
@@ -624,7 +624,7 @@
     <div class="section-header" id="vault-packs">
       <div>
         <h2>🔥 Creator Vault Packs &amp; Blueprints</h2>
-        <p class="section-sub">Click any pack button to open the sponsor link and unlock your .txt file.</p>
+        <p class="section-sub">Click any pack button to open the sponsor link and download your .txt file immediately.</p>
       </div>
       <div class="counter-badge" id="resourceCounter">34 Resources Ready</div>
     </div>
@@ -664,13 +664,13 @@
   <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="modalTitle">Preparing Download</h3>
+        <h3 id="modalTitle">Download Started</h3>
         <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
       </div>
       <p id="modalDesc" style="margin: 0; color: var(--text-muted); font-size: 0.92rem;"></p>
       <div class="modal-syllabus" id="modalSyllabus"></div>
       <div class="modal-status" id="modalStatus">
-        Sponsor link opened in a new tab. Download unlocks in <strong id="countdownVal">5</strong> seconds...
+        Sponsor link opened in a new tab and your .txt download has been triggered.
       </div>
       <div class="modal-actions">
         <a
@@ -680,7 +680,7 @@
           rel="noopener noreferrer"
           class="btn-ghost"
         >Open Sponsor Link in New Tab</a>
-        <button type="button" class="btn-primary" id="downloadReadyBtn" disabled>Unlocking in 5s...</button>
+        <button type="button" class="btn-primary" id="downloadReadyBtn">Download .TXT Again</button>
       </div>
     </div>
   </div>
@@ -691,7 +691,6 @@
   <script>
     (function () {
       const SMARTLINK_URL = "https://araplhn.org/4/11428b85762dfd5540a5fa617893c31c";
-      const GATE_SECONDS = 5;
 
       const CATEGORIES = [
         "All",
@@ -2332,10 +2331,10 @@
         return Boolean(win);
       }
 
-      function downloadSelectedTxt() {
-        if (!selectedPack) return;
-        const filename = `AI-Nexus-${selectedPack.num.replace(/[^a-zA-Z0-9]+/g, "")}-${slugify(selectedPack.title)}.txt`;
-        const content = buildPackText(selectedPack);
+      function triggerTxtDownload(pack) {
+        if (!pack) return;
+        const filename = `AI-Nexus-${pack.num.replace(/[^a-zA-Z0-9]+/g, "")}-${slugify(pack.title)}.txt`;
+        const content = buildPackText(pack);
 
         try {
           const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
@@ -2367,8 +2366,8 @@
 
         selectedPack = pack;
         const openedTab = openSmartlinkTab();
+        triggerTxtDownload(pack);
 
-        let remaining = GATE_SECONDS;
         modalTitleEl.textContent = pack.title;
         modalDescEl.textContent = pack.summary;
         const syllabusBox = document.getElementById("modalSyllabus");
@@ -2378,32 +2377,15 @@
             .join("");
           syllabusBox.innerHTML = `<strong>${escapeHtml(pack.level || "Course Module")} • ${escapeHtml(pack.duration || "")}</strong><ul>${itemsHtml}</ul>`;
         }
-        downloadReadyBtn.disabled = true;
-        downloadReadyBtn.textContent = `Unlocking in ${remaining}s...`;
+        downloadReadyBtn.disabled = false;
+        downloadReadyBtn.textContent = `Download ${slugify(pack.title)}.txt Again`;
         modalStatusEl.innerHTML = openedTab
-          ? `Sponsor link opened in a new tab. Your .txt file unlocks in <strong id="countdownVal">${remaining}</strong> seconds...`
-          : `Pop-up blocker may have stopped the new tab. Click <strong>Open Sponsor Link in New Tab</strong> below—your .txt file unlocks in <strong id="countdownVal">${remaining}</strong> seconds...`;
+          ? `Sponsor link opened in a new tab and your <strong>.txt</strong> download has started. Check your browser downloads if it opened in another tab.`
+          : `Your <strong>.txt</strong> download has started. If the sponsor tab was blocked, tap <strong>Open Sponsor Link in New Tab</strong> below.`;
         modalEl.classList.add("active");
-
-        clearInterval(countdownTimer);
-        countdownTimer = setInterval(() => {
-          remaining -= 1;
-          const valEl = document.getElementById("countdownVal");
-          if (valEl) valEl.textContent = Math.max(remaining, 0);
-
-          if (remaining <= 0) {
-            clearInterval(countdownTimer);
-            downloadReadyBtn.disabled = false;
-            downloadReadyBtn.textContent = `Download ${slugify(pack.title)}.txt`;
-            modalStatusEl.textContent = "Ready! Click below to download your .txt guide.";
-          } else {
-            downloadReadyBtn.textContent = `Unlocking in ${remaining}s...`;
-          }
-        }, 1000);
       }
 
       function closeDownloadGate() {
-        clearInterval(countdownTimer);
         const modalEl = document.getElementById("downloadModal");
         if (modalEl) modalEl.classList.remove("active");
       }
@@ -2503,7 +2485,9 @@
           });
         }
         if (downloadReadyBtn) {
-          downloadReadyBtn.addEventListener("click", downloadSelectedTxt);
+          downloadReadyBtn.addEventListener("click", () => {
+            if (selectedPack) triggerTxtDownload(selectedPack);
+          });
         }
         if (closeModalBtn) {
           closeModalBtn.addEventListener("click", closeDownloadGate);
