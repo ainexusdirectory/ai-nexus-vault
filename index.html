@@ -702,6 +702,27 @@
         "Breakout Patterns"
       ];
 
+      let activeCategory = "All";
+      let searchQuery = "";
+      let selectedPack = null;
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function slugify(str) {
+        return String(str ?? "pack")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 60) || "pack";
+      }
+
       const PACKS = [
         {
           "id": 1,
