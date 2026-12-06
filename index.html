@@ -670,7 +670,7 @@
       <p id="modalDesc" style="margin: 0; color: var(--text-muted); font-size: 0.92rem;"></p>
       <div class="modal-syllabus" id="modalSyllabus"></div>
       <div class="modal-status" id="modalStatus">
-        Sponsor link opened in a new tab and your .txt download has been triggered.
+        Your .txt file has been downloaded! The sponsor page will open in a new tab...
       </div>
       <div class="modal-actions">
         <a
@@ -705,6 +705,7 @@
       let activeCategory = "All";
       let searchQuery = "";
       let selectedPack = null;
+      let smartlinkTimer = null;
 
       function escapeHtml(str) {
         return String(str ?? "")
@@ -2386,11 +2387,19 @@
         const downloadReadyBtn = document.getElementById("downloadReadyBtn");
 
         selectedPack = pack;
-        const openedTab = openSmartlinkTab();
+
+        if (smartlinkTimer) {
+          clearTimeout(smartlinkTimer);
+          smartlinkTimer = null;
+        }
+
+        // 1. Trigger the .txt file download FIRST so browser UI shows it landing
         triggerTxtDownload(pack);
 
+        // 2. Open the modal immediately to show status on screen
         modalTitleEl.textContent = pack.title;
         modalDescEl.textContent = pack.summary;
+
         const syllabusBox = document.getElementById("modalSyllabus");
         if (syllabusBox) {
           const itemsHtml = (pack.syllabus || [])
@@ -2398,15 +2407,26 @@
             .join("");
           syllabusBox.innerHTML = `<strong>${escapeHtml(pack.level || "Course Module")} • ${escapeHtml(pack.duration || "")}</strong><ul>${itemsHtml}</ul>`;
         }
+
         downloadReadyBtn.disabled = false;
         downloadReadyBtn.textContent = `Download ${slugify(pack.title)}.txt Again`;
-        modalStatusEl.innerHTML = openedTab
-          ? `Sponsor link opened in a new tab and your <strong>.txt</strong> download has started. Check your browser downloads if it opened in another tab.`
-          : `Your <strong>.txt</strong> download has started. If the sponsor tab was blocked, tap <strong>Open Sponsor Link in New Tab</strong> below.`;
+        modalStatusEl.innerHTML = `Your <strong>.txt</strong> file has been downloaded! The sponsor page will open in a new tab...`;
         modalEl.classList.add("active");
+
+        // 3. Delay the smartlink tab slightly so focus stays on your site during download
+        smartlinkTimer = setTimeout(() => {
+          const openedTab = openSmartlinkTab();
+          modalStatusEl.innerHTML = openedTab
+            ? `Your <strong>.txt</strong> file has been downloaded and the sponsor link opened in a new tab.`
+            : `Your <strong>.txt</strong> file has been downloaded. If the sponsor tab was blocked, tap <strong>Open Sponsor Link in New Tab</strong> below.`;
+        }, 800);
       }
 
       function closeDownloadGate() {
+        if (smartlinkTimer) {
+          clearTimeout(smartlinkTimer);
+          smartlinkTimer = null;
+        }
         const modalEl = document.getElementById("downloadModal");
         if (modalEl) modalEl.classList.remove("active");
       }
